@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>手机能上网，智能设备却连不上 Wi-Fi，配网没反应 · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page results-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<a class="back-link" href="cases.html">← 回案例库</a>
+<div class="query-block">
+  <span class="eyebrow">案例 C05 · 配网</span>
+  <h1 class="case-detail-title">手机能上网，智能设备却连不上 Wi-Fi，配网没反应</h1>
+</div>
+<article class="case-card main-case" id="C05">
+  <div class="case-head">
+    <span class="case-code">C05</span>
+    <div>
+      <p class="case-category">配网 · 智能摄像头 / 智能插座 / 智能音箱 / 扫地机器人</p>
+      <h2>手机能上网，智能设备却连不上 Wi-Fi，配网没反应</h2>
+    </div>
+  </div>
+  <p class="case-short">同一个 Wi-Fi，手机好好的；设备就是进不了这个网络，或者进了也不通。</p>
+  <figure class="net-path-wrap">
+  <div class="net-path" aria-hidden="true">
+    <span class="net-node">你的设备</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">Wi‑Fi / 网线</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">路由器</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">光猫 / 宽带</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">互联网</span>
+  </div>
+  <figcaption>网络路径示意：某一小段断了，后面的就不通。先按上面的「先确认」找是哪一段，别一次把所有设置都改掉。</figcaption>
+</figure>
+
+  <div class="cause-list">
+      <details class="cause" open>
+  <summary class="cause-summary">
+    <span class="cause-number">可能 1</span>
+    <span class="cause-name">路由器开了 AP 隔离，或者设备连到了访客网络</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>登录路由器，找「AP 隔离 / 客户端隔离 / 无线隔离」；</li>
+          <li>看设备是不是连到了访客 Wi-Fi。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>把 AP 隔离关掉，或给智能设备单独建一个不隔离的 2.4G Wi-Fi；</li>
+          <li>让设备连回主人网络。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>AP 隔离会把同一个 Wi-Fi 下的设备互相隔开；访客网络通常也跟主人网络隔开。这样 App 找不到设备，设备之间也不能互访。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（2 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>AP 隔离（客户端隔离）</dt>
+                <dd>路由器让同一个 Wi-Fi 下的设备互相看不见。每台设备都能上网，但不能互相访问。</dd>
+              </div>
+              <div class="term-item">
+                <dt>访客网络</dt>
+                <dd>给客人用的 Wi-Fi，通常跟家里的设备隔开，不能互访。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 2</span>
+    <span class="cause-name">路由器的 MAC 过滤或访问控制把设备拦住了</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>在路由器设备管理里看有没有「MAC 过滤 / 允许名单」；</li>
+          <li>看是不是要输入设备的 MAC 地址。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>把设备的 MAC 加入允许名单，或先关闭过滤试一次。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>路由器可以按 MAC 地址只允许指定设备接入，这台设备不在名单里就会被拒绝。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（1 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>MAC 地址</dt>
+                <dd>网卡出厂时带的物理编号，像设备的身份证号。路由器可以按它来禁网或固定 IP。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 3</span>
+    <span class="cause-name">能连的设备到上限了，或者 DHCP 地址池没地址了</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>看路由器上已连接设备数是不是很多；</li>
+          <li>看 DHCP 地址池大小；</li>
+          <li>断几台不用的设备再试。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>断开一些不用的设备，重启路由器；</li>
+          <li>把 DHCP 地址池调大，或换一台能带更多设备的路由器。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>家用路由器能同时带几十台设备；访客多、智能设备多时，可能没有新地址给它。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（2 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>DHCP</dt>
+                <dd>路由器自动给设备发 IP 地址的一个服务。它停了，设备就不知道该用哪个地址。</dd>
+              </div>
+              <div class="term-item">
+                <dt>DHCP 地址池</dt>
+                <dd>路由器可以分给设备的 IP 地址范围。池子满了，后来的设备就可能拿不到地址。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+  </div>
+  <details class="source-box">
+  <summary>这条案例的依据 / 来源（2）</summary>
+  <ul class="source-list">
+        <li>
+          <div class="source-title">What Is AP Isolation? (And When to Enable It)</div>
+          <div class="source-meta">TP-Link · 官方博客：AP 隔离／客户端隔离会让同一 Wi-Fi 下的设备互相访问不了。</div>
+<a href="https://www.tp-link.com/us/blog/2586/what-is-ap-isolation-and-when-to-enable-it-/" target="_blank" rel="noopener">打开原文 ↗</a>        </li>
+        <li>
+          <div class="source-title">Deco Smart Home Setup: Settings to Prevent &amp; Fix Connection / Dropping Issues</div>
+          <div class="source-meta">TP-Link · 官方说明：很多 IoT 设备只支持 2.4GHz，Mesh 漫游和弱信号可能引起配网或掉线问题。</div>
+<a href="https://www.tp-link.com/my/support/faq/4420/" target="_blank" rel="noopener">打开原文 ↗</a>        </li>
+  </ul>
+</details>
+
+</article>
+
+<div class="detail-actions">
+  <a class="text-link" href="search.html?q=%E6%89%8B%E6%9C%BA%E8%83%BD%E4%B8%8A%E7%BD%91%EF%BC%8C%E6%99%BA%E8%83%BD%E8%AE%BE%E5%A4%87%E5%8D%B4%E8%BF%9E%E4%B8%8D%E4%B8%8A+Wi-Fi%EF%BC%8C%E9%85%8D%E7%BD%91%E6%B2%A1%E5%8F%8D%E5%BA%94">用这个情况搜一遍 →</a>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+</body>
+</html>

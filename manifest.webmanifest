@@ -1,0 +1,26 @@
+{
+  "name": "网络排障小抄",
+  "short_name": "排障小抄",
+  "description": "手机本地运行的智能家居 / 网络故障速查助手",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4EEE2",
+  "theme_color": "#152C32",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

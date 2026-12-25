@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>提示「IP 地址冲突」：两台设备抢了同一个地址 · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page results-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<a class="back-link" href="cases.html">← 回案例库</a>
+<div class="query-block">
+  <span class="eyebrow">案例 C11 · 地址</span>
+  <h1 class="case-detail-title">提示「IP 地址冲突」：两台设备抢了同一个地址</h1>
+</div>
+<article class="case-card main-case" id="C11">
+  <div class="case-head">
+    <span class="case-code">C11</span>
+    <div>
+      <p class="case-category">地址 · 电脑 / 手机 / 智能设备 / 打印机</p>
+      <h2>提示「IP 地址冲突」：两台设备抢了同一个地址</h2>
+    </div>
+  </div>
+  <p class="case-short">系统说局域网里有另一个设备正在用你的 IP，或者网络偶尔通、偶尔断。</p>
+  <figure class="net-path-wrap">
+  <div class="net-path" aria-hidden="true">
+    <span class="net-node">你的设备</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">Wi‑Fi / 网线</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">路由器</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">光猫 / 宽带</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">互联网</span>
+  </div>
+  <figcaption>网络路径示意：某一小段断了，后面的就不通。先按上面的「先确认」找是哪一段，别一次把所有设置都改掉。</figcaption>
+</figure>
+
+  <div class="cause-list">
+      <details class="cause" open>
+  <summary class="cause-summary">
+    <span class="cause-number">可能 1</span>
+    <span class="cause-name">两台设备被手动设成了同一个静态 IP</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>找最近手动改过 IP 的电脑、打印机或摄像头；</li>
+          <li>在路由器设备列表里看有没有同一个地址出现两次。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>让其中一台改回「自动获取 IP」；</li>
+          <li>必须用静态时，换一个没人用的地址。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>同一个网络里 IP 就像门牌号，不能两个房间挂一样的号；数据会送错到另一台。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（3 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>IP 地址</dt>
+                <dd>设备在网络里的门牌号，比如 192.168.1.23。同一个网络里不能有两台设备用同一个。</dd>
+              </div>
+              <div class="term-item">
+                <dt>静态 IP / 手动地址</dt>
+                <dd>不由路由器自动分配，而是人为给设备写死一个固定地址。写错就可能冲突或上不了网。</dd>
+              </div>
+              <div class="term-item">
+                <dt>DHCP</dt>
+                <dd>路由器自动给设备发 IP 地址的一个服务。它停了，设备就不知道该用哪个地址。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 2</span>
+    <span class="cause-name">手动设的地址落进了路由器自动分配的地址池，后来被分给别的设备</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>看路由器的 DHCP 地址池范围；</li>
+          <li>看手动的 IP 是不是在这个范围里。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>在路由器里给这台设备做 DHCP 保留；</li>
+          <li>或者把静态地址改到地址池外、又仍在本网段里的地址。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>路由器不知道你手动占用了地址，照样会把它分给别人。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（3 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>DHCP 地址池</dt>
+                <dd>路由器可以分给设备的 IP 地址范围。池子满了，后来的设备就可能拿不到地址。</dd>
+              </div>
+              <div class="term-item">
+                <dt>DHCP 保留 / 静态绑定</dt>
+                <dd>在路由器里把某台设备的 MAC 地址和某个 IP 固定搭配，让它每次重启都拿到同一个地址。</dd>
+              </div>
+              <div class="term-item">
+                <dt>MAC 地址</dt>
+                <dd>网卡出厂时带的物理编号，像设备的身份证号。路由器可以按它来禁网或固定 IP。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 3</span>
+    <span class="cause-name">设备换了网络/分配了旧地址，或者路由器缓存没刷新</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>看另一台设备是不是刚从别的网络切进来；</li>
+          <li>把两台设备都断开重连，看还提示不提示。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>让其中一台断开并忘记 Wi-Fi，再重新连；</li>
+          <li>重启路由器；</li>
+          <li>长期解决用 DHCP 保留。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>新接入的设备可能拿到了旧的地址，或者路由器的租约表还没更新。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（1 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>DHCP</dt>
+                <dd>路由器自动给设备发 IP 地址的一个服务。它停了，设备就不知道该用哪个地址。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+  </div>
+  <details class="source-box">
+  <summary>这条案例的依据 / 来源（2）</summary>
+  <ul class="source-list">
+        <li>
+          <div class="source-title">RFC 2131: Dynamic Host Configuration Protocol</div>
+          <div class="source-meta">IETF · DHCP 的正式标准文件，用来核对 DHCP 的基本行为。</div>
+<a href="https://www.rfc-editor.org/rfc/rfc2131.html" target="_blank" rel="noopener">打开原文 ↗</a>        </li>
+        <li>
+          <div class="source-title">通用排障笔记（没有直接官方原文的条目）</div>
+          <div class="source-meta">项目组 · 按常见网络原理和项目组经验整理；来源标注为项目组，不冒充官方文件，答辩前需要再核对。</div>
+        </li>
+  </ul>
+</details>
+
+</article>
+
+<div class="detail-actions">
+  <a class="text-link" href="search.html?q=%E6%8F%90%E7%A4%BA%E3%80%8CIP+%E5%9C%B0%E5%9D%80%E5%86%B2%E7%AA%81%E3%80%8D%EF%BC%9A%E4%B8%A4%E5%8F%B0%E8%AE%BE%E5%A4%87%E6%8A%A2%E4%BA%86%E5%90%8C%E4%B8%80%E4%B8%AA%E5%9C%B0%E5%9D%80">用这个情况搜一遍 →</a>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+</body>
+</html>

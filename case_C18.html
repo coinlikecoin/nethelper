@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>浏览器打不开 192.168.1.1，进不去路由器管理页 · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page results-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<a class="back-link" href="cases.html">← 回案例库</a>
+<div class="query-block">
+  <span class="eyebrow">案例 C18 · 管理</span>
+  <h1 class="case-detail-title">浏览器打不开 192.168.1.1，进不去路由器管理页</h1>
+</div>
+<article class="case-card main-case" id="C18">
+  <div class="case-head">
+    <span class="case-code">C18</span>
+    <div>
+      <p class="case-category">管理 · 路由器 / 电脑 / 手机</p>
+      <h2>浏览器打不开 192.168.1.1，进不去路由器管理页</h2>
+    </div>
+  </div>
+  <p class="case-short">你想进路由器后台改设置，可常说的 192.168.1.1 打不开。</p>
+  <figure class="net-path-wrap">
+  <div class="net-path" aria-hidden="true">
+    <span class="net-node">你的设备</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">Wi‑Fi / 网线</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">路由器</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">光猫 / 宽带</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">互联网</span>
+  </div>
+  <figcaption>网络路径示意：某一小段断了，后面的就不通。先按上面的「先确认」找是哪一段，别一次把所有设置都改掉。</figcaption>
+</figure>
+
+  <div class="cause-list">
+      <details class="cause" open>
+  <summary class="cause-summary">
+    <span class="cause-number">可能 1</span>
+    <span class="cause-name">路由器的管理地址本来不是 192.168.1.1</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>手机看 Wi-Fi 详情里的「网关/路由器」；</li>
+          <li>Windows 运行 ipconfig，看「默认网关」；Linux 运行 ip route。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>用你实际查到的默认网关地址访问；</li>
+          <li>先连上路由器的 Wi-Fi，不要用手机流量。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>不同路由器的地址可能是 192.168.0.1、192.168.3.1、192.168.50.1 等；如果上层光猫占着 .1，就更不一样。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（2 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>默认网关</dt>
+                <dd>设备要访问外面的网络时，第一个要找的是谁。家里一般就是路由器。</dd>
+              </div>
+              <div class="term-item">
+                <dt>WAN 口</dt>
+                <dd>路由器的「外网口」，一般接光猫或宽带线。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 2</span>
+    <span class="cause-name">手机用的是流量，或者电脑的地址不在同一个网段</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>确认 Wi-Fi 是这台路由器的 Wi-Fi；</li>
+          <li>看电脑 IP 和网关是不是同一个网段。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>改用 Wi-Fi/网线连路由器；</li>
+          <li>把 IP 改回自动获取 (DHCP)，再访问默认网关。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>管理页只在家里局域网里能打开；不在同一网段当然找不到它。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（2 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>IP 地址</dt>
+                <dd>设备在网络里的门牌号，比如 192.168.1.23。同一个网络里不能有两台设备用同一个。</dd>
+              </div>
+              <div class="term-item">
+                <dt>DHCP</dt>
+                <dd>路由器自动给设备发 IP 地址的一个服务。它停了，设备就不知道该用哪个地址。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 3</span>
+    <span class="cause-name">浏览器在用 https，或者路由器在 AP 模式/被上级接管</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>把地址从 https:// 改成 http://；</li>
+          <li>查看路由器背面标签的默认地址和账号；</li>
+          <li>确认路由器是不是 AP/桥接模式。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>用 http://网关地址 重试；</li>
+          <li>查说明书或在 App 里找管理入口；</li>
+          <li>若是网桥模式，先找到主路由的管理地址。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>大多数路由器管理页是 http，不是 https；AP 模式下管理地址也可能变，或者不该直接访问副路由。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（2 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>AP 模式 / 桥接模式</dt>
+                <dd>让第二台路由器只负责发 Wi-Fi，不再自己分配一层网络。这样能去掉多出来的一层 NAT。</dd>
+              </div>
+              <div class="term-item">
+                <dt>默认网关</dt>
+                <dd>设备要访问外面的网络时，第一个要找的是谁。家里一般就是路由器。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+  </div>
+  <details class="source-box">
+  <summary>这条案例的依据 / 来源（1）</summary>
+  <ul class="source-list">
+        <li>
+          <div class="source-title">通用排障笔记（没有直接官方原文的条目）</div>
+          <div class="source-meta">项目组 · 按常见网络原理和项目组经验整理；来源标注为项目组，不冒充官方文件，答辩前需要再核对。</div>
+        </li>
+  </ul>
+</details>
+
+</article>
+
+<div class="detail-actions">
+  <a class="text-link" href="search.html?q=%E6%B5%8F%E8%A7%88%E5%99%A8%E6%89%93%E4%B8%8D%E5%BC%80+192.168.1.1%EF%BC%8C%E8%BF%9B%E4%B8%8D%E5%8E%BB%E8%B7%AF%E7%94%B1%E5%99%A8%E7%AE%A1%E7%90%86%E9%A1%B5">用这个情况搜一遍 →</a>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+</body>
+</html>

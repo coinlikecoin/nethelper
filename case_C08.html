@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wi-Fi 信号满格，网速还是很慢 · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page results-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<a class="back-link" href="cases.html">← 回案例库</a>
+<div class="query-block">
+  <span class="eyebrow">案例 C08 · 无线</span>
+  <h1 class="case-detail-title">Wi-Fi 信号满格，网速还是很慢</h1>
+</div>
+<article class="case-card main-case" id="C08">
+  <div class="case-head">
+    <span class="case-code">C08</span>
+    <div>
+      <p class="case-category">无线 · 手机 / 电脑 / 平板</p>
+      <h2>Wi-Fi 信号满格，网速还是很慢</h2>
+    </div>
+  </div>
+  <p class="case-short">信号格是满的，可打开网页、看视频都要转半天。</p>
+  <figure class="net-path-wrap">
+  <div class="net-path" aria-hidden="true">
+    <span class="net-node">你的设备</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">Wi‑Fi / 网线</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">路由器</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">光猫 / 宽带</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">互联网</span>
+  </div>
+  <figcaption>网络路径示意：某一小段断了，后面的就不通。先按上面的「先确认」找是哪一段，别一次把所有设置都改掉。</figcaption>
+</figure>
+
+  <div class="cause-list">
+      <details class="cause" open>
+  <summary class="cause-summary">
+    <span class="cause-number">可能 1</span>
+    <span class="cause-name">手机挤在 2.4G 的旧频段上，周围又很多 Wi-Fi</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>看当前连的是 2.4G 还是 5G 的 Wi-Fi 名；</li>
+          <li>走到路由器附近测速，和远一点地方对比。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>改用 5G Wi-Fi（近处）；</li>
+          <li>在路由器里把 2.4G 信道改成 1、6 或 11 中较空的；</li>
+          <li>如果家用设备不多，可把 2.4G 的频宽设成 20MHz 试试。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>2.4G 穿墙好，但频道少、邻居多，很容易像很多人挤在一条小路上。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（3 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>2.4 GHz Wi-Fi</dt>
+                <dd>Wi-Fi 的一条频段。速度相对慢，但穿墙比较好。很多智能家居小设备只认这一条。</dd>
+              </div>
+              <div class="term-item">
+                <dt>5 GHz Wi-Fi</dt>
+                <dd>Wi-Fi 的另一条频段。速度更快，但穿墙差一些。注意：这里的 5G 是 Wi-Fi，跟手机卡上的 5G 不是一回事。</dd>
+              </div>
+              <div class="term-item">
+                <dt>信道</dt>
+                <dd>Wi-Fi 的无线频道。2.4G 常见信道是 1、6、11；邻居都挤在一起就更容易慢。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 2</span>
+    <span class="cause-name">路由器到外网的带宽本来就不够，或有人在下载</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>电脑插网线直接连路由器测速，和手机上测速对比；</li>
+          <li>看家里有没有人正在下电影、上传备份。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>暂停大下载和上传后再测；</li>
+          <li>如果电脑插网线也慢，联系运营商查套餐/线路。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>信号满格只说明手机和路由器之间的路好，不代表运营商给家的宽带够用。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（1 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>WAN 口</dt>
+                <dd>路由器的「外网口」，一般接光猫或宽带线。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 3</span>
+    <span class="cause-name">路由器太老或太热，处理不过来</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>摸路由器热不热；</li>
+          <li>看路由器型号/网口是不是标着千兆；</li>
+          <li>重启后测速有没有暂时变快。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>断电 30 秒再开；</li>
+          <li>挪到通风处；</li>
+          <li>型号太老就换个千兆路由器。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>老路由器可能只支持 Wi-Fi 4 / 100M 网口，或者长期过热降速。</p>
+    </div>
+  </div>
+</details>
+
+  </div>
+  <details class="source-box">
+  <summary>这条案例的依据 / 来源（2）</summary>
+  <ul class="source-list">
+        <li>
+          <div class="source-title">TP-Link Adapter Not Connecting to Wi-Fi: Troubleshooting Guide</div>
+          <div class="source-meta">TP-Link · 无线网卡连不上 Wi-Fi 的官方排查；提到了干扰和信道。</div>
+<a href="https://www.tp-link.com/zh-cn/support/faq/2253/" target="_blank" rel="noopener">打开原文 ↗</a>        </li>
+        <li>
+          <div class="source-title">通用排障笔记（没有直接官方原文的条目）</div>
+          <div class="source-meta">项目组 · 按常见网络原理和项目组经验整理；来源标注为项目组，不冒充官方文件，答辩前需要再核对。</div>
+        </li>
+  </ul>
+</details>
+
+</article>
+
+<div class="detail-actions">
+  <a class="text-link" href="search.html?q=Wi-Fi+%E4%BF%A1%E5%8F%B7%E6%BB%A1%E6%A0%BC%EF%BC%8C%E7%BD%91%E9%80%9F%E8%BF%98%E6%98%AF%E5%BE%88%E6%85%A2">用这个情况搜一遍 →</a>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+</body>
+</html>

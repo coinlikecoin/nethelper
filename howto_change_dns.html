@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>如何修改 DNS · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page inner-page howto-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<a class="back-link" href="howto.html">← 常用操作</a>
+<p class="eyebrow">操作说明 · 不是故障案例</p>
+<h1 class="howto-title">如何修改 DNS</h1>
+<p class="mobile-lead">先记下原 DNS，最好先把 DNS 改回「自动」试一次；只改一个设备，不要同时改 IP、代理和 DNS。</p>
+
+  <details class="howto-block" open>
+    <summary>Windows</summary>
+    <ol class="triage-steps">
+<li>设置 → 网络和 Internet → 高级网络设置 → 更多网络适配器选项 → 右键当前网卡 → 属性。</li><li>选 Internet 协议版本 4 (TCP/IPv4) → 属性 → 使用下面的 DNS 服务器地址。例如 223.5.5.5 / 119.29.29.29；改完点确定。</li>    </ol>
+  </details>
+  <details class="howto-block" >
+    <summary>macOS</summary>
+    <ol class="triage-steps">
+<li>系统设置 → 网络 → Wi‑Fi → 详细信息 → DNS → 编辑（+）。</li><li>添加 223.5.5.5 或 119.29.29.29；不需要时删除手动项就会回到自动。</li>    </ol>
+  </details>
+  <details class="howto-block" >
+    <summary>iPhone / iPad</summary>
+    <ol class="triage-steps">
+<li>设置 → Wi‑Fi → 当前网络 ⓘ → 配置 DNS → 手动。</li><li>添加 223.5.5.5 / 119.29.29.29，保存后重新连一次 Wi‑Fi。</li>    </ol>
+  </details>
+  <details class="howto-block" >
+    <summary>Android 手机</summary>
+    <ol class="triage-steps">
+<li>当前 Wi‑Fi 的「修改网络 / 高级」里有些品牌能直接改 DNS。</li><li>菜单名各品牌不同；找不到就回到「自动 DNS」，或在路由器侧修改。</li>    </ol>
+  </details>
+  <details class="howto-block" >
+    <summary>Linux</summary>
+    <ol class="triage-steps">
+<li>先看 resolvectl status；用 NetworkManager 时用 nmcli con mod 配置连接，不要只硬改 /etc/resolv.conf。</li>    </ol>
+  </details>
+
+<p class="small-note">DNS 不是互联网连接本身。如果原本是自动且能解析，不要乱改；改完能马上改回自动。</p>
+<p class="small-note">找不到自己系统的菜单位置？<a href="systems.html">系统速查</a> · <a href="glossary.html">术语表搜索</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>查看 IP、网关和 DNS · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page inner-page howto-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<a class="back-link" href="howto.html">← 常用操作</a>
+<p class="eyebrow">操作说明 · 不是故障案例</p>
+<h1 class="howto-title">查看 IP、网关和 DNS</h1>
+<p class="mobile-lead">这是查看当前设置，不会改动任何东西。这里按系统分别写；看不懂的缩写可以回术语表搜。</p>
+
+  <details class="howto-block" open>
+    <summary>Windows</summary>
+    <ol class="triage-steps">
+<li>Win+R → 输入 cmd → ipconfig /all：看 IPv4 地址、默认网关、DNS 服务器。</li><li>或：设置 → 网络和 Internet → 状态 → 属性。</li>    </ol>
+  </details>
+  <details class="howto-block" >
+    <summary>macOS</summary>
+    <ol class="triage-steps">
+<li>按住 Option 点右上角 Wi‑Fi 图标：能看到 IP 地址和路由器地址。</li><li>系统设置 → 网络 → Wi‑Fi → 详细信息 → TCP/IP / DNS。</li>    </ol>
+  </details>
+  <details class="howto-block" >
+    <summary>Linux</summary>
+    <ol class="triage-steps">
+<li>终端：ip -br a（地址）；ip route（默认网关）；resolvectl status（DNS）。</li>    </ol>
+  </details>
+  <details class="howto-block" >
+    <summary>Android 手机</summary>
+    <ol class="triage-steps">
+<li>设置 → 网络和 Internet → 互联网 → 当前 Wi‑Fi → 详情：看 IP 地址、网关、DNS。</li>    </ol>
+  </details>
+  <details class="howto-block" >
+    <summary>iPhone / iPad</summary>
+    <ol class="triage-steps">
+<li>设置 → Wi‑Fi → 当前网络右侧 ⓘ → 看 IP 地址、子网掩码、路由器、DNS。</li>    </ol>
+  </details>
+
+<p class="small-note">默认网关通常就是路由器的管理地址；把地址输进浏览器时用 http:// 试。</p>
+<p class="small-note">找不到自己系统的菜单位置？<a href="systems.html">系统速查</a> · <a href="glossary.html">术语表搜索</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+</body>
+</html>

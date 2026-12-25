@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>先认一下是哪种系统 · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page triage-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<a class="back-link" href="triage_computer_os.html">← 上一题</a>
+<p class="eyebrow">点选式排查 · 不用先写一段话</p>
+<h1 class="triage-title">先认一下是哪种系统</h1>
+
+  <p class="triage-summary">不用查型号：看桌面的样子最快。</p>
+  <figure class="net-path-wrap">
+  <div class="net-path" aria-hidden="true">
+    <span class="net-node">你的设备</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">Wi‑Fi / 网线</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">路由器</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">光猫 / 宽带</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">互联网</span>
+  </div>
+  <figcaption>网络路径示意：某一小段断了，后面的就不通。先按上面的「先确认」找是哪一段，别一次把所有设置都改掉。</figcaption>
+</figure>
+
+  <section class="triage-result">
+    <h2>先这样做</h2>
+    <ol class="triage-steps">
+<li>Windows：开始按钮一般在屏幕左下角；设置里有「网络和 Internet」。</li><li>macOS：屏幕左上角有苹果标志；设置叫「系统设置」→「网络」。</li><li>Linux：能看到终端，或者 Ubuntu 等标志；终端里用 ip -br a / ip route。</li>    </ol>
+<p class="small-note">认出来后回上一题选对应的系统。</p>  </section>
+  <div class="triage-actions">
+    <a class="btn btn-primary" href="triage_start.html">再选一次</a>
+    <a class="text-link" href="index.html">自己描述 →</a>
+  </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+</body>
+</html>

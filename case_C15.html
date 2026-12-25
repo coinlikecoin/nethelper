@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>电脑插上网线没有网，手机连 Wi-Fi 却正常 · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page results-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<a class="back-link" href="cases.html">← 回案例库</a>
+<div class="query-block">
+  <span class="eyebrow">案例 C15 · 有线</span>
+  <h1 class="case-detail-title">电脑插上网线没有网，手机连 Wi-Fi 却正常</h1>
+</div>
+<article class="case-card main-case" id="C15">
+  <div class="case-head">
+    <span class="case-code">C15</span>
+    <div>
+      <p class="case-category">有线 · 电脑 / 网线 / 路由器 / 交换机</p>
+      <h2>电脑插上网线没有网，手机连 Wi-Fi 却正常</h2>
+    </div>
+  </div>
+  <p class="case-short">同一台路由器 Wi-Fi 没问题，台式机/笔记本插网线却显示没有连接，或网口灯不亮。</p>
+  <figure class="net-path-wrap">
+  <div class="net-path" aria-hidden="true">
+    <span class="net-node">你的设备</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">Wi‑Fi / 网线</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">路由器</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">光猫 / 宽带</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">互联网</span>
+  </div>
+  <figcaption>网络路径示意：某一小段断了，后面的就不通。先按上面的「先确认」找是哪一段，别一次把所有设置都改掉。</figcaption>
+</figure>
+
+  <div class="cause-list">
+      <details class="cause" open>
+  <summary class="cause-summary">
+    <span class="cause-number">可能 1</span>
+    <span class="cause-name">网线没插紧、水晶头坏，或者网线本身只有几根芯通</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>看两端网口的灯亮不亮、闪不闪；</li>
+          <li>换一根确认好的网线；</li>
+          <li>轻轻晃动接头看灯会不会变。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>插到「咔哒」一声；</li>
+          <li>换网线、换墙上的另一个网口。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>网线有 8 根细线，任何一根接触不好都可能只能降速或干脆不亮灯。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（1 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>LAN 口</dt>
+                <dd>路由器的「内网口」，一般接电脑、交换机等自家设备。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 2</span>
+    <span class="cause-name">插错成了路由器的 WAN 口，或者交换机的上联口没接对</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>看路由器说明书：哪些是 LAN 口，哪个是 WAN 口；</li>
+          <li>看是不是把电脑接到了标着 WAN 的那一个。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>把电脑网线换到任意 LAN 口；</li>
+          <li>如果接交换机，确认上级网线接在交换机的上联/任意口，且路由器 DHCP 正常。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>WAN 口是拿来接光猫/宽带的，电脑插上去不会拿到局域网的 DHCP 地址。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（3 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>WAN 口</dt>
+                <dd>路由器的「外网口」，一般接光猫或宽带线。</dd>
+              </div>
+              <div class="term-item">
+                <dt>LAN 口</dt>
+                <dd>路由器的「内网口」，一般接电脑、交换机等自家设备。</dd>
+              </div>
+              <div class="term-item">
+                <dt>DHCP</dt>
+                <dd>路由器自动给设备发 IP 地址的一个服务。它停了，设备就不知道该用哪个地址。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 3</span>
+    <span class="cause-name">电脑的网卡被禁用了、IP 还手动填着错误的旧地址，或驱动异常</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>Windows：设置→网络和互联网→更改适配器选项，看「以太网」是不是被禁用；</li>
+          <li>看 IPv4 是自动还是手动；Linux 运行 ip -br a 看有没有网卡。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>右键启用有线网卡；</li>
+          <li>IPv4 改回自动获取；</li>
+          <li>换一个 USB 网卡/更新驱动/重启试试。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>Wi-Fi 和有线是两块不同的网卡，Wi-Fi 能上网不代表有线网卡没被禁用。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（2 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>DHCP</dt>
+                <dd>路由器自动给设备发 IP 地址的一个服务。它停了，设备就不知道该用哪个地址。</dd>
+              </div>
+              <div class="term-item">
+                <dt>IP 地址</dt>
+                <dd>设备在网络里的门牌号，比如 192.168.1.23。同一个网络里不能有两台设备用同一个。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+  </div>
+  <details class="source-box">
+  <summary>这条案例的依据 / 来源（1）</summary>
+  <ul class="source-list">
+        <li>
+          <div class="source-title">通用排障笔记（没有直接官方原文的条目）</div>
+          <div class="source-meta">项目组 · 按常见网络原理和项目组经验整理；来源标注为项目组，不冒充官方文件，答辩前需要再核对。</div>
+        </li>
+  </ul>
+</details>
+
+</article>
+
+<div class="detail-actions">
+  <a class="text-link" href="search.html?q=%E7%94%B5%E8%84%91%E6%8F%92%E4%B8%8A%E7%BD%91%E7%BA%BF%E6%B2%A1%E6%9C%89%E7%BD%91%EF%BC%8C%E6%89%8B%E6%9C%BA%E8%BF%9E+Wi-Fi+%E5%8D%B4%E6%AD%A3%E5%B8%B8">用这个情况搜一遍 →</a>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+</body>
+</html>

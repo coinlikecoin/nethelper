@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>出门用手机流量看不了家里的摄像头，连着家里 Wi-Fi 就能看 · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page results-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<a class="back-link" href="cases.html">← 回案例库</a>
+<div class="query-block">
+  <span class="eyebrow">案例 C14 · 外网</span>
+  <h1 class="case-detail-title">出门用手机流量看不了家里的摄像头，连着家里 Wi-Fi 就能看</h1>
+</div>
+<article class="case-card main-case" id="C14">
+  <div class="case-head">
+    <span class="case-code">C14</span>
+    <div>
+      <p class="case-category">外网 · 智能摄像头 / 路由器 / 手机</p>
+      <h2>出门用手机流量看不了家里的摄像头，连着家里 Wi-Fi 就能看</h2>
+    </div>
+  </div>
+  <p class="case-short">在同一个 Wi-Fi 里 App 能看画面，但一关 Wi-Fi 用流量，就转圈或失败。</p>
+  <figure class="net-path-wrap">
+  <div class="net-path" aria-hidden="true">
+    <span class="net-node">你的设备</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">Wi‑Fi / 网线</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">路由器</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">光猫 / 宽带</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">互联网</span>
+  </div>
+  <figcaption>网络路径示意：某一小段断了，后面的就不通。先按上面的「先确认」找是哪一段，别一次把所有设置都改掉。</figcaption>
+</figure>
+
+  <div class="cause-list">
+      <details class="cause" open>
+  <summary class="cause-summary">
+    <span class="cause-number">可能 1</span>
+    <span class="cause-name">远程访问功能没开，或摄像头没连上厂商的云服务</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>在 App 里看有没有「远程访问 / 云服务 / P2P」开关；</li>
+          <li>看 App 里是否显示设备在线、固件是否太久没更新。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>在 App 里打开远程访问/云服务；</li>
+          <li>重启摄像头和路由器，等它重新上线；</li>
+          <li>检查 App 是否需要把该设备设为允许远程。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>很多家用摄像头靠自己的云服务中转；只开本地访问，外网就看不到。</p>
+    </div>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 2</span>
+    <span class="cause-name">双重 NAT 或 CGNAT，外网根本连不进你家</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>把路由器 WAN IP 和手机流量搜索到的公网 IP 比一比，不一样就可能有 NAT；</li>
+          <li>看 WAN IP 是不是 100.64 开头（运营商大内网）或 192.168/10 开头；</li>
+          <li>看光猫是不是也在拨号。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>先用厂商的云/P2P 远程访问；</li>
+          <li>把第二台路由改 AP 模式，或让运营商给公网 IP；</li>
+          <li>需要端口转发时，先在路由器里设好，再确认 WAN IP 与公网 IP 一致。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>光猫和路由器各做一次 NAT，或者运营商根本没给你独立公网 IP，端口转发就会失效。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（5 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>双重 NAT</dt>
+                <dd>光猫和路由器各自做一次地址转换。上网通常可以，但从外网访问家里的摄像头就更容易失败。</dd>
+              </div>
+              <div class="term-item">
+                <dt>NAT</dt>
+                <dd>路由器把家里多台设备的地址，换成运营商给的一个公网地址，再一起上网。</dd>
+              </div>
+              <div class="term-item">
+                <dt>CGNAT</dt>
+                <dd>运营商不给每户独立的公网 IP，而是很多用户共用一个出口。这样从外网主动连回家会很难。</dd>
+              </div>
+              <div class="term-item">
+                <dt>WAN IP</dt>
+                <dd>路由器从光猫/运营商那边拿到的地址，是它对外的那张脸。</dd>
+              </div>
+              <div class="term-item">
+                <dt>端口转发</dt>
+                <dd>在路由器上开一个门牌，让外网访问家里某台设备的某个服务。地址变了或不通，门就找不到了。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 3</span>
+    <span class="cause-name">端口转发还指着旧 IP，或者端口/协议填错</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>看摄像头现在 IP 和端口转发的目标 IP 是否一致；</li>
+          <li>对一下 App/说明书要求的端口和协议（TCP/UDP）。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>先给摄像头做 DHCP 保留；</li>
+          <li>把端口转发的目标改成它现在的 IP；</li>
+          <li>不要对不需要的设备开过多端口。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>摄像头的 IP 被路由器重新分配后，原来的转发规则就送到空地址了；端口、TCP/UDP 填错也连不上。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（3 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>端口转发</dt>
+                <dd>在路由器上开一个门牌，让外网访问家里某台设备的某个服务。地址变了或不通，门就找不到了。</dd>
+              </div>
+              <div class="term-item">
+                <dt>DHCP 保留 / 静态绑定</dt>
+                <dd>在路由器里把某台设备的 MAC 地址和某个 IP 固定搭配，让它每次重启都拿到同一个地址。</dd>
+              </div>
+              <div class="term-item">
+                <dt>IP 地址</dt>
+                <dd>设备在网络里的门牌号，比如 192.168.1.23。同一个网络里不能有两台设备用同一个。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+  </div>
+  <details class="source-box">
+  <summary>这条案例的依据 / 来源（2）</summary>
+  <ul class="source-list">
+        <li>
+          <div class="source-title">What Is Bridge Mode on a Router and When Should You Use It?</div>
+          <div class="source-meta">TP-Link · 官方博客：双重 NAT、桥接模式与常见影响。</div>
+<a href="https://www.tp-link.com/us/blog/2558/what-is-bridge-mode-on-a-router-and-when-should-you-use-it-/" target="_blank" rel="noopener">打开原文 ↗</a>        </li>
+        <li>
+          <div class="source-title">通用排障笔记（没有直接官方原文的条目）</div>
+          <div class="source-meta">项目组 · 按常见网络原理和项目组经验整理；来源标注为项目组，不冒充官方文件，答辩前需要再核对。</div>
+        </li>
+  </ul>
+</details>
+
+</article>
+
+<div class="detail-actions">
+  <a class="text-link" href="search.html?q=%E5%87%BA%E9%97%A8%E7%94%A8%E6%89%8B%E6%9C%BA%E6%B5%81%E9%87%8F%E7%9C%8B%E4%B8%8D%E4%BA%86%E5%AE%B6%E9%87%8C%E7%9A%84%E6%91%84%E5%83%8F%E5%A4%B4%EF%BC%8C%E8%BF%9E%E7%9D%80%E5%AE%B6%E9%87%8C+Wi-Fi+%E5%B0%B1%E8%83%BD%E7%9C%8B">用这个情况搜一遍 →</a>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+</body>
+</html>

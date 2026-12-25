@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>案例库 · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page inner-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<section class="page-head">
+  <p class="eyebrow">案例库</p>
+  <h1>21 条案例，<br>全是现场会用到的。</h1>
+  <p class="page-lead">64 个可能原因。点进去能看到：先确认什么、再怎么处理、为什么会这样、不会的词。</p>
+  <form class="search-form search-compact" action="search.html" method="get">
+  <label class="sr-only" for="q">描述你遇到的网络问题</label>
+  <textarea id="q" name="q" rows="1" maxlength="120"
+            placeholder="比如：摄像头一直显示离线"></textarea>
+  <button class="btn btn-primary" type="submit">查一下</button>
+</form>
+<div class="quick-list" aria-label="常见问题">
+  <span class="quick-label">不知道怎么写？点一个：</span>
+    <a class="chip" href="search.html?q=%E6%91%84%E5%83%8F%E5%A4%B4%E4%B8%80%E7%9B%B4%E6%98%BE%E7%A4%BA%E8%AE%BE%E5%A4%87%E7%A6%BB%E7%BA%BF">摄像头离线</a>
+    <a class="chip" href="search.html?q=%E6%96%B0%E4%B9%B0%E7%9A%84%E6%99%BA%E8%83%BD%E8%AE%BE%E5%A4%87%E6%90%9C%E4%B8%8D%E5%88%B0WiFi">新设备配不上网</a>
+    <a class="chip" href="search.html?q=%E8%BF%9E%E4%B8%8AWiFi%E4%BD%86%E7%BD%91%E9%A1%B5%E6%89%93%E4%B8%8D%E5%BC%80">连上 Wi-Fi 却上不了网</a>
+    <a class="chip" href="search.html?q=%E8%AE%BE%E5%A4%87%E6%97%B6%E5%A5%BD%E6%97%B6%E5%9D%8F%E7%BB%8F%E5%B8%B8%E6%8E%89%E7%BA%BF">设备老掉线</a>
+    <a class="chip" href="search.html?q=WiFi%E4%BF%A1%E5%8F%B7%E6%BB%A1%E6%A0%BC%E7%BD%91%E9%80%9F%E5%BE%88%E6%85%A2">网速特别慢</a>
+    <a class="chip" href="search.html?q=%E6%8D%A2%E4%BA%86%E6%96%B0%E8%B7%AF%E7%94%B1%E5%99%A8%E4%B9%8B%E5%90%8E%E6%97%A7%E8%AE%BE%E5%A4%87%E5%85%A8%E6%8E%89%E7%BA%BF">改路由器后全掉线</a>
+    <a class="chip" href="search.html?q=%E8%B7%AF%E7%94%B1%E5%99%A8%E6%8F%90%E7%A4%BAIP%E5%9C%B0%E5%9D%80%E5%86%B2%E7%AA%81">提示 IP 冲突</a>
+    <a class="chip" href="search.html?q=192.168.1.1%E6%89%93%E4%B8%8D%E5%BC%80">进不了路由器后台</a>
+</div>
+
+</section>
+
+  <section class="index-group">
+    <h2>配网<span>3</span></h2>
+    <div class="index-list">
+        <a class="index-card" href="case_C01.html">
+          <span class="index-code">C01</span>
+          <span class="index-main">
+            <strong>新设备配网时，搜不到家里的 Wi-Fi</strong>
+            <span>智能插座 / 智能摄像头 / 智能灯泡 / 智能门锁</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+        <a class="index-card" href="case_C02.html">
+          <span class="index-code">C02</span>
+          <span class="index-main">
+            <strong>换了路由器，或改了 Wi-Fi 名和密码以后，旧智能设备全离线</strong>
+            <span>原有智能设备 / 智能摄像头 / 智能插座 / 智能音箱</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+        <a class="index-card" href="case_C05.html">
+          <span class="index-code">C05</span>
+          <span class="index-main">
+            <strong>手机能上网，智能设备却连不上 Wi-Fi，配网没反应</strong>
+            <span>智能摄像头 / 智能插座 / 智能音箱 / 扫地机器人</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+    </div>
+  </section>
+  <section class="index-group">
+    <h2>离线<span>1</span></h2>
+    <div class="index-list">
+        <a class="index-card" href="case_C03.html">
+          <span class="index-code">C03</span>
+          <span class="index-main">
+            <strong>原来正常的摄像头，今天突然显示「设备离线」</strong>
+            <span>智能摄像头 / 智能门锁 / 智能插座 / 智能音箱</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+    </div>
+  </section>
+  <section class="index-group">
+    <h2>上网<span>3</span></h2>
+    <div class="index-list">
+        <a class="index-card" href="case_C04.html">
+          <span class="index-code">C04</span>
+          <span class="index-main">
+            <strong>家里所有手机都上不了网，但 Wi-Fi 信号还在</strong>
+            <span>全屋设备 / 手机 / 电脑</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+        <a class="index-card" href="case_C06.html">
+          <span class="index-code">C06</span>
+          <span class="index-main">
+            <strong>手机连上了 Wi-Fi，但网页打不开，微信却还能发消息</strong>
+            <span>手机 / 电脑 / 平板</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+        <a class="index-card" href="case_C07.html">
+          <span class="index-code">C07</span>
+          <span class="index-main">
+            <strong>校园网 / 酒店 Wi-Fi 要有登录页，智能设备不会登录</strong>
+            <span>智能摄像头 / 智能音箱 / 智能插座</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+    </div>
+  </section>
+  <section class="index-group">
+    <h2>无线<span>3</span></h2>
+    <div class="index-list">
+        <a class="index-card" href="case_C08.html">
+          <span class="index-code">C08</span>
+          <span class="index-main">
+            <strong>Wi-Fi 信号满格，网速还是很慢</strong>
+            <span>手机 / 电脑 / 平板</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+        <a class="index-card" href="case_C09.html">
+          <span class="index-code">C09</span>
+          <span class="index-main">
+            <strong>设备时好时坏，每隔一会儿掉线又自己连上</strong>
+            <span>智能摄像头 / 智能门锁 / 手机 / 智能音箱</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+        <a class="index-card" href="case_C20.html">
+          <span class="index-code">C20</span>
+          <span class="index-main">
+            <strong>Wi‑Fi 密码明明是对的，却提示「无法加入网络」或「密码错误」</strong>
+            <span>手机 / 电脑 / 平板</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+    </div>
+  </section>
+  <section class="index-group">
+    <h2>地址<span>4</span></h2>
+    <div class="index-list">
+        <a class="index-card" href="case_C10.html">
+          <span class="index-code">C10</span>
+          <span class="index-main">
+            <strong>电脑或手机的地址变成 169.254.x.x，拿不到 IP</strong>
+            <span>电脑 / 手机 / 打印机 / 智能设备</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+        <a class="index-card" href="case_C11.html">
+          <span class="index-code">C11</span>
+          <span class="index-main">
+            <strong>提示「IP 地址冲突」：两台设备抢了同一个地址</strong>
+            <span>电脑 / 手机 / 智能设备 / 打印机</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+        <a class="index-card" href="case_C12.html">
+          <span class="index-code">C12</span>
+          <span class="index-main">
+            <strong>手动配了静态 IP 后反而上不了网（也适用于 Linux 虚拟机）</strong>
+            <span>Windows 电脑 / Ubuntu / Linux 虚拟机 / 路由器</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+        <a class="index-card" href="case_C17.html">
+          <span class="index-code">C17</span>
+          <span class="index-main">
+            <strong>设备 IP 变了，原来的端口转发/白名单就失效了</strong>
+            <span>智能摄像头 / NAS / 打印机 / 电脑</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+    </div>
+  </section>
+  <section class="index-group">
+    <h2>路由<span>1</span></h2>
+    <div class="index-list">
+        <a class="index-card" href="case_C13.html">
+          <span class="index-code">C13</span>
+          <span class="index-main">
+            <strong>光猫后面又接了一台路由器，网络变慢、远程访问老失败</strong>
+            <span>光猫 / 主路由 / 副路由 / 智能摄像头</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+    </div>
+  </section>
+  <section class="index-group">
+    <h2>外网<span>1</span></h2>
+    <div class="index-list">
+        <a class="index-card" href="case_C14.html">
+          <span class="index-code">C14</span>
+          <span class="index-main">
+            <strong>出门用手机流量看不了家里的摄像头，连着家里 Wi-Fi 就能看</strong>
+            <span>智能摄像头 / 路由器 / 手机</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+    </div>
+  </section>
+  <section class="index-group">
+    <h2>有线<span>1</span></h2>
+    <div class="index-list">
+        <a class="index-card" href="case_C15.html">
+          <span class="index-code">C15</span>
+          <span class="index-main">
+            <strong>电脑插上网线没有网，手机连 Wi-Fi 却正常</strong>
+            <span>电脑 / 网线 / 路由器 / 交换机</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+    </div>
+  </section>
+  <section class="index-group">
+    <h2>智能家居<span>2</span></h2>
+    <div class="index-list">
+        <a class="index-card" href="case_C16.html">
+          <span class="index-code">C16</span>
+          <span class="index-main">
+            <strong>智能网关在线，Zigbee 子设备却一个个离线</strong>
+            <span>Zigbee 网关 / 智能开关 / 门窗传感器 / 人体传感器</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+        <a class="index-card" href="case_C21.html">
+          <span class="index-code">C21</span>
+          <span class="index-main">
+            <strong>重置路由器、设好 Wi‑Fi 后，智能网关用网线还是连不上</strong>
+            <span>智能网关 / Zigbee 网关 / 智能家居网关</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+    </div>
+  </section>
+  <section class="index-group">
+    <h2>管理<span>2</span></h2>
+    <div class="index-list">
+        <a class="index-card" href="case_C18.html">
+          <span class="index-code">C18</span>
+          <span class="index-main">
+            <strong>浏览器打不开 192.168.1.1，进不去路由器管理页</strong>
+            <span>路由器 / 电脑 / 手机</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+        <a class="index-card" href="case_C19.html">
+          <span class="index-code">C19</span>
+          <span class="index-main">
+            <strong>路由器只有电源灯亮，Wi-Fi 搜不到</strong>
+            <span>路由器 / 光猫</span>
+          </span>
+          <span class="index-arrow">→</span>
+        </a>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+</body>
+</html>

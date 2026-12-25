@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>系统速查 · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page inner-page systems-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<section class="page-head">
+  <p class="eyebrow">Windows / macOS / Linux / Android / iPhone</p>
+  <h1>不同系统，<br>先看的地方不一样。</h1>
+  <p class="page-lead">这里是每个系统看地址、网关、DNS 的快捷入口。不是另写一套答案，先把同一个网络问题里的「电脑/手机端」部分分清。</p>
+  <p><a class="text-link" href="howto.html">想看一步步的查看 IP / 改 DNS 操作？→</a></p>
+</section>
+
+  <article class="system-card" id="windows">
+    <header class="system-head">
+      <h2>Windows<span>Windows 10 / 11</span></h2>
+      <p>只有这台电脑上不了网，先看这里。</p>
+    </header>
+    <h3>先看这些</h3>
+    <ul class="system-look">
+<li>看右下角网络图标：小地球表示「没有 Internet」，飞机图标表示开了飞行模式。</li><li>设置 → 网络和 Internet → 高级网络设置 → 更多网络适配器选项，确认 WLAN / 以太网没有被禁用。</li><li>IPv4 设置要记下来：是自动获取，还是手动填了 IP、网关、DNS。</li>    </ul>
+      <h3>可以试的命令</h3>
+      <ol class="system-commands">
+          <li><span>看全部地址 / 网关 / DNS</span><code>ipconfig /all</code></li>
+          <li><span>测网关（把地址换成你查到的默认网关）</span><code>ping -n 4 192.168.1.1</code></li>
+          <li><span>测域名解析</span><code>nslookup www.baidu.com</code></li>
+          <li><span>刷新 DNS 缓存</span><code>ipconfig /flushdns</code></li>
+      </ol>
+    <p class="system-note">Windows 11 和 10 的菜单名会有一点不同。不要上来就点「重置网络」，它会清掉已经配置的代理、VPN 和部分网络设置。</p>
+  </article>
+  <article class="system-card" id="macos">
+    <header class="system-head">
+      <h2>macOS<span>Mac 的 Wi‑Fi</span></h2>
+      <p>Mac 连不上 Wi‑Fi 或显示「无 Internet」。</p>
+    </header>
+    <h3>先看这些</h3>
+    <ul class="system-look">
+<li>按住 Option 点屏幕右上角 Wi‑Fi：能看到当前 IP、路由器、信道和安全方式。</li><li>系统设置 → 网络 → Wi‑Fi → 详细信息：看 TCP/IP 和 DNS 是自动还是手动。</li><li>如果旁边有 VPN、代理、防火墙 App，先看它们是不是挡住了连接。</li>    </ul>
+      <h3>可以试的命令</h3>
+      <ol class="system-commands">
+          <li><span>看 DNS 配置</span><code>scutil --dns | head -40</code></li>
+          <li><span>看网络服务顺序</span><code>networksetup -listnetworkserviceorder</code></li>
+          <li><span>测域名解析</span><code>nslookup www.baidu.com</code></li>
+      </ol>
+    <p class="system-note">Wi‑Fi 网卡名不一定是 en0；以「详情」里的实际接口为准。换网络后 DNS 还留着旧值，也可能是网页打不开的原因。</p>
+  </article>
+  <article class="system-card" id="linux">
+    <header class="system-head">
+      <h2>Linux<span>Ubuntu / 多数桌面发行版</span></h2>
+      <p>Linux 本机或虚拟机里网络不通。</p>
+    </header>
+    <h3>先看这些</h3>
+    <ul class="system-look">
+<li>先看实际生效的地址：ip -br a。IP 是 169.254 开头，多半没拿到 DHCP / 地址没生效。</li><li>再看默认网关：ip route 里 default via 后面是谁。</li><li>看 DNS：resolvectl status 或 cat /etc/resolv.conf。</li>    </ul>
+      <h3>可以试的命令</h3>
+      <ol class="system-commands">
+          <li><span>看地址 / 接口状态</span><code>ip -br a</code></li>
+          <li><span>看路由 / 默认网关</span><code>ip route</code></li>
+          <li><span>看 DNS 和解析器</span><code>resolvectl status</code></li>
+          <li><span>测网关</span><code>ping -c 4 10.10.101.254</code></li>
+      </ol>
+    <p class="system-note">如果你在 VirtualBox 里配静态 IP：NAT 默认网段是 10.0.2.0/24（网关 10.0.2.2），和 10.10.101.1/8 不是同一个网。先对齐虚拟机网络模式，再改 Ubuntu 配置。</p>
+  </article>
+  <article class="system-card" id="android">
+    <header class="system-head">
+      <h2>Android 手机<span>各品牌设置菜单名略有不同</span></h2>
+      <p>手机连上 Wi‑Fi 上不了网 / 连不上某个 Wi‑Fi。</p>
+    </header>
+    <h3>先看这些</h3>
+    <ul class="system-look">
+<li>设置 → 网络和 Internet → 互联网 → 当前 Wi‑Fi → 详情：看 IP、网关、DNS。</li><li>先关掉「自动切换蜂窝 / 智能网络」再试，避免手机其实在用流量。</li><li>长按当前 Wi‑Fi → 忘记网络，再重新输入密码；如果连接后自动打开「登录页」，是否还没认证？</li>    </ul>
+    <p class="system-note">「重置网络设置」会清掉已保存的 Wi‑Fi 和蓝牙配对，先试忘记当前网络。不同品牌的菜单名称不同，以你手机里的字为准。</p>
+  </article>
+  <article class="system-card" id="ios">
+    <header class="system-head">
+      <h2>iPhone / iPad<span>iOS / iPadOS</span></h2>
+      <p>iPhone / iPad 连上 Wi‑Fi 但上不了网。</p>
+    </header>
+    <h3>先看这些</h3>
+    <ul class="system-look">
+<li>设置 → Wi‑Fi → 当前网络右侧的 ⓘ：可以看 IP 地址、子网掩码、路由器、DNS。</li><li>点「忽略此网络」后重新输入密码；看其它设备是否也上不了。</li><li>如果有 VPN / 代理描述文件，先临时关掉试一次。</li>    </ul>
+    <p class="system-note">「重置网络设置」会丢掉已保存的 Wi‑Fi 和 VPN 设置，先记住重要网络。</p>
+  </article>
+
+<p class="small-note">这些都是通用检查入口，具体按钮名会随系统版本/手机品牌变化。命令里的 IP 请换成你查到的实际网关。</p>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+</body>
+</html>

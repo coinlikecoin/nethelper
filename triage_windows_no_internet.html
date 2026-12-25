@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows：能连 Wi‑Fi，但打不开网页 · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page triage-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<a class="back-link" href="triage_pc_windows_how.html">← 上一题</a>
+<p class="eyebrow">点选式排查 · 不用先写一段话</p>
+<h1 class="triage-title">Windows：能连 Wi‑Fi，但打不开网页</h1>
+
+  <p class="triage-summary">能连上 Wi‑Fi 代表到路由器这一段通了，接着看 IP、网关、DNS 和代理。</p>
+  <figure class="net-path-wrap">
+  <div class="net-path" aria-hidden="true">
+    <span class="net-node">你的设备</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">Wi‑Fi / 网线</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">路由器</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">光猫 / 宽带</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">互联网</span>
+  </div>
+  <figcaption>网络路径示意：某一小段断了，后面的就不通。先按上面的「先确认」找是哪一段，别一次把所有设置都改掉。</figcaption>
+</figure>
+
+  <section class="triage-result">
+    <h2>先这样做</h2>
+    <ol class="triage-steps">
+<li>按 Win+R 输入 cmd → 输入 ipconfig /all：记下 IPv4 地址、默认网关和 DNS。</li><li>ping 网关（把地址换成你看到的默认网关）：通了再看 nslookup www.baidu.com。</li><li>如果 DNS 报错：把 DNS 改成自动；或临时改成 223.5.5.5 / 119.29.29.29 再试。</li><li>如果开着 VPN / 代理：设置 → 网络和 Internet → 代理 → 关掉手动代理，先断开 VPN。</li><li>如果 IP 是 169.254 开头或没有默认网关，按「拿不到 IP」那条查 DHCP。</li>    </ol>
+      <h2>案例库里有更完整的步骤</h2>
+      <div class="other-list">
+          <a class="other-card" href="case_C06.html">
+            <span class="other-code">C06</span>
+            <span class="other-main">
+              <strong>手机连上了 Wi-Fi，但网页打不开，微信却还能发消息</strong>
+              <span>Wi-Fi 是连上的，微信还能发，但浏览器说找不到网站。</span>
+            </span>
+            <span class="other-arrow">→</span>
+          </a>
+          <a class="other-card" href="case_C10.html">
+            <span class="other-code">C10</span>
+            <span class="other-main">
+              <strong>电脑或手机的地址变成 169.254.x.x，拿不到 IP</strong>
+              <span>设备连上了 Wi-Fi / 网线，但地址不是正常的 192.168.x.x，而是 169.254 开头。</span>
+            </span>
+            <span class="other-arrow">→</span>
+          </a>
+      </div>
+      <p><a class="text-link" href="systems.html#windows">这一系统的检查命令 →</a></p>
+<p class="small-note">不要同时改 IP、DNS、代理三样；一次只改一处，改完马上测。</p>  </section>
+  <div class="triage-actions">
+    <a class="btn btn-primary" href="triage_start.html">再选一次</a>
+    <a class="text-link" href="index.html">自己描述 →</a>
+  </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+</body>
+</html>

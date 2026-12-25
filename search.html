@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>查一下 · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script type="importmap">
+  {
+    "imports": {
+      "onnxruntime-web/webgpu": "./ai/ort.webgpu.bundle.min.mjs",
+      "onnxruntime-common": "./ai/ort.webgpu.bundle.min.mjs"
+    }
+  }
+  </script>
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page results-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <span class="standalone-tag">手机离线版 · 不用联网</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+  <main class="site-main" id="result-root"></main>
+  <footer class="site-footer">
+    <span>网络排障小抄 · 手机预览版 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+  <script src="appdata.js"></script>
+  <script src="search_core.js"></script>
+  <script src="search.js"></script>
+</body>
+</html>

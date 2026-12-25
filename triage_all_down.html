@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全屋都上不了网：先别急着重置 · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page triage-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<a class="back-link" href="triage_start.html">← 上一题</a>
+<p class="eyebrow">点选式排查 · 不用先写一段话</p>
+<h1 class="triage-title">全屋都上不了网：先别急着重置</h1>
+
+  <p class="triage-summary">同一个 Wi‑Fi 下所有设备都不行，通常问题在光猫、路由器 WAN 口或宽带线路，不在某一台手机或电脑。</p>
+  <figure class="net-path-wrap">
+  <div class="net-path" aria-hidden="true">
+    <span class="net-node">你的设备</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">Wi‑Fi / 网线</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">路由器</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">光猫 / 宽带</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">互联网</span>
+  </div>
+  <figcaption>网络路径示意：某一小段断了，后面的就不通。先按上面的「先确认」找是哪一段，别一次把所有设置都改掉。</figcaption>
+</figure>
+
+  <section class="triage-result">
+    <h2>先这样做</h2>
+    <ol class="triage-steps">
+<li>看光猫 LOS 灯：已经红闪＝光路/线路问题；正常就看路由器 WAN 口灯亮不亮。</li><li>看光猫到路由器的网线有没有插在路由器的 WAN 口，插紧。</li><li>光猫、路由器断电 30 秒；先开光猫等 2 分钟，再开路由器。</li><li>用手机流量查宽带是否欠费或片区故障；LOS 红闪直接报运营商。</li>    </ol>
+      <h2>案例库里有更完整的步骤</h2>
+      <div class="other-list">
+          <a class="other-card" href="case_C04.html">
+            <span class="other-code">C04</span>
+            <span class="other-main">
+              <strong>家里所有手机都上不了网，但 Wi-Fi 信号还在</strong>
+              <span>Wi-Fi 还能搜到甚至能连上，但所有设备都出不了外网。</span>
+            </span>
+            <span class="other-arrow">→</span>
+          </a>
+          <a class="other-card" href="case_C13.html">
+            <span class="other-code">C13</span>
+            <span class="other-main">
+              <strong>光猫后面又接了一台路由器，网络变慢、远程访问老失败</strong>
+              <span>家里不是一台路由，而是光猫、主路由、副路由串在一起。上网可能还能用，但有些功能坏了。</span>
+            </span>
+            <span class="other-arrow">→</span>
+          </a>
+      </div>
+<p class="small-note">先不要点路由器「恢复出厂设置」：会清掉宽带账号和 Wi‑Fi 设置。</p>  </section>
+  <div class="triage-actions">
+    <a class="btn btn-primary" href="triage_start.html">再选一次</a>
+    <a class="text-link" href="index.html">自己描述 →</a>
+  </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+</body>
+</html>

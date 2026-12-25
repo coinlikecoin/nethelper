@@ -1,0 +1,14 @@
+/* small additions for the offline Android preview */
+.mobile-page .site-nav { gap: 8px 16px; }
+.android-note { margin: 12px 0 17px; padding: 9px 11px; border: 1px solid #b8c9be; border-radius: 8px; background: #eef6f0; color: #315c55; font-size: 12.5px; line-height: 1.6; }
+.android-retry { margin: 24px 0 4px; padding: 15px 0 0; border-top: 2px solid var(--ink); }
+.android-retry h2 { margin: 0 0 8px; font-size: 18px; }
+.android-retry form { display: flex; gap: 8px; }
+.android-retry input { flex: 1; min-width: 0; }
+.android-retry .btn { flex: none; }
+.android-foot-link { margin-top: 14px; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 520px) {
+  .android-retry form { flex-wrap: wrap; }
+  .android-retry input { flex-basis: 100%; }
+}

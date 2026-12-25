@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智能网关在线，Zigbee 子设备却一个个离线 · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page results-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<a class="back-link" href="cases.html">← 回案例库</a>
+<div class="query-block">
+  <span class="eyebrow">案例 C16 · 智能家居</span>
+  <h1 class="case-detail-title">智能网关在线，Zigbee 子设备却一个个离线</h1>
+</div>
+<article class="case-card main-case" id="C16">
+  <div class="case-head">
+    <span class="case-code">C16</span>
+    <div>
+      <p class="case-category">智能家居 · Zigbee 网关 / 智能开关 / 门窗传感器 / 人体传感器</p>
+      <h2>智能网关在线，Zigbee 子设备却一个个离线</h2>
+    </div>
+  </div>
+  <p class="case-short">网关自己的灯是亮的，手机也能连上，但它下面靠 Zigbee 的小设备都没反应。</p>
+  <figure class="net-path-wrap">
+  <div class="net-path" aria-hidden="true">
+    <span class="net-node">你的设备</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">Wi‑Fi / 网线</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">路由器</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">光猫 / 宽带</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">互联网</span>
+  </div>
+  <figcaption>网络路径示意：某一小段断了，后面的就不通。先按上面的「先确认」找是哪一段，别一次把所有设置都改掉。</figcaption>
+</figure>
+
+  <div class="cause-list">
+      <details class="cause" open>
+  <summary class="cause-summary">
+    <span class="cause-number">可能 1</span>
+    <span class="cause-name">子设备电池没电了，或者按键/复位没按对</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>在 App 里看该设备的电量；</li>
+          <li>按设备上的按键，看指示灯有没有亮；</li>
+          <li>看说明书的配对/重置方法。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>换同型号的电池（注意正负极）；</li>
+          <li>把子设备拿近网关，重置后重新添加。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>传感器电池耗尽时看起来没事，其实它已经不再发信号；重新配对前也要进配对模式。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（2 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>Zigbee</dt>
+                <dd>智能家居常用的一种短距离无线协议。很多传感器、开关不能直接连 Wi-Fi，要先连一个网关。</dd>
+              </div>
+              <div class="term-item">
+                <dt>配对模式</dt>
+                <dd>很多设备要先长按按键，让指示灯快闪，才会安心等 App 来连接。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 2</span>
+    <span class="cause-name">离网关太远、中间有墙/金属柜，或 2.4G Wi-Fi 太挤</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>把子设备拿到网关旁边能不能恢复；</li>
+          <li>看网关和子设备中间是不是隔着厚墙或金属；</li>
+          <li>看周围有没有很多 Wi-Fi。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>把网关放到房子中间、避免金属遮挡；</li>
+          <li>增加一个 Zigbee 中继/智能插座之类能中继的设备；</li>
+          <li>把 Wi-Fi 2.4G 信道调开一些再试。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>Zigbee 也是 2.4G 附近的短距离无线；穿墙差，和 Wi-Fi 挤太多也容易不稳。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（3 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>Zigbee</dt>
+                <dd>智能家居常用的一种短距离无线协议。很多传感器、开关不能直接连 Wi-Fi，要先连一个网关。</dd>
+              </div>
+              <div class="term-item">
+                <dt>信道</dt>
+                <dd>Wi-Fi 的无线频道。2.4G 常见信道是 1、6、11；邻居都挤在一起就更容易慢。</dd>
+              </div>
+              <div class="term-item">
+                <dt>Mesh 组网</dt>
+                <dd>用一个主路由加几个子节点，把大房子铺满 Wi-Fi。设备可能死抓着远处那个弱的节点不放。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 3</span>
+    <span class="cause-name">Zigbee 信道冲突，或者网关/设备需要重新入网</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>最近是不是换了 Wi-Fi 信道或移动了网关；</li>
+          <li>看网关 App 能不能读取 Zigbee 信道；</li>
+          <li>查看是不是多个 Zigbee 网关挤在一起。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>在网关设置里改 Zigbee 信道（如 15/20/25 中不冲突的）；</li>
+          <li>把网关断电重启；</li>
+          <li>把离线的子设备重新添加。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>网关和 Wi-Fi 可能恰好撞在同一信道上；网关固件升级、换位置后，子设备也可能还记着旧的路由。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（2 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>Zigbee</dt>
+                <dd>智能家居常用的一种短距离无线协议。很多传感器、开关不能直接连 Wi-Fi，要先连一个网关。</dd>
+              </div>
+              <div class="term-item">
+                <dt>信道</dt>
+                <dd>Wi-Fi 的无线频道。2.4G 常见信道是 1、6、11；邻居都挤在一起就更容易慢。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+  </div>
+  <details class="source-box">
+  <summary>这条案例的依据 / 来源（2）</summary>
+  <ul class="source-list">
+        <li>
+          <div class="source-title">通用排障笔记（没有直接官方原文的条目）</div>
+          <div class="source-meta">项目组 · 按常见网络原理和项目组经验整理；来源标注为项目组，不冒充官方文件，答辩前需要再核对。</div>
+        </li>
+        <li>
+          <div class="source-title">Deco Smart Home Setup: Settings to Prevent &amp; Fix Connection / Dropping Issues</div>
+          <div class="source-meta">TP-Link · 官方说明：很多 IoT 设备只支持 2.4GHz，Mesh 漫游和弱信号可能引起配网或掉线问题。</div>
+<a href="https://www.tp-link.com/my/support/faq/4420/" target="_blank" rel="noopener">打开原文 ↗</a>        </li>
+  </ul>
+</details>
+
+</article>
+
+<div class="detail-actions">
+  <a class="text-link" href="search.html?q=%E6%99%BA%E8%83%BD%E7%BD%91%E5%85%B3%E5%9C%A8%E7%BA%BF%EF%BC%8CZigbee+%E5%AD%90%E8%AE%BE%E5%A4%87%E5%8D%B4%E4%B8%80%E4%B8%AA%E4%B8%AA%E7%A6%BB%E7%BA%BF">用这个情况搜一遍 →</a>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+</body>
+</html>

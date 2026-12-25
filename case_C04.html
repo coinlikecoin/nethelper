@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>家里所有手机都上不了网，但 Wi-Fi 信号还在 · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page results-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<a class="back-link" href="cases.html">← 回案例库</a>
+<div class="query-block">
+  <span class="eyebrow">案例 C04 · 上网</span>
+  <h1 class="case-detail-title">家里所有手机都上不了网，但 Wi-Fi 信号还在</h1>
+</div>
+<article class="case-card main-case" id="C04">
+  <div class="case-head">
+    <span class="case-code">C04</span>
+    <div>
+      <p class="case-category">上网 · 全屋设备 / 手机 / 电脑</p>
+      <h2>家里所有手机都上不了网，但 Wi-Fi 信号还在</h2>
+    </div>
+  </div>
+  <p class="case-short">Wi-Fi 还能搜到甚至能连上，但所有设备都出不了外网。</p>
+  <figure class="net-path-wrap">
+  <div class="net-path" aria-hidden="true">
+    <span class="net-node">你的设备</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">Wi‑Fi / 网线</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">路由器</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">光猫 / 宽带</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">互联网</span>
+  </div>
+  <figcaption>网络路径示意：某一小段断了，后面的就不通。先按上面的「先确认」找是哪一段，别一次把所有设置都改掉。</figcaption>
+</figure>
+
+  <div class="cause-list">
+      <details class="cause" open>
+  <summary class="cause-summary">
+    <span class="cause-number">可能 1</span>
+    <span class="cause-name">宽带或光猫出了问题：欠费、断线、光信号异常</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>看光猫上的 LOS 或光信号灯是不是闪红灯；</li>
+          <li>看路由器 WAN 口的灯有没有亮；</li>
+          <li>用手机流量查宽带是否欠费、看有没有片区故障公告。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>把光猫和路由器断电 30 秒，再依次上电；</li>
+          <li>看光猫指示灯是否恢复正常；</li>
+          <li>确认欠费/报修运营商。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>Wi-Fi 只是路由器在家里发信号；外面那条宽带路断了，家里照样上不了网。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（2 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>光猫</dt>
+                <dd>运营商装的、把光纤信号转成网线的设备。</dd>
+              </div>
+              <div class="term-item">
+                <dt>WAN 口</dt>
+                <dd>路由器的「外网口」，一般接光猫或宽带线。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 2</span>
+    <span class="cause-name">路由器 WAN 口的网线松了，或插错到了 LAN 口</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>看从光猫到路由器的那根网线是不是插在 WAN 口（通常颜色不同，或单独标着 WAN）；</li>
+          <li>看接口的灯亮不亮。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>插紧或换一根网线；</li>
+          <li>插回 WAN 口后等 1 分钟，再看其他设备能不能上网。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>路由器的 WAN 口才是接宽带的那一头；插到 LAN 口，它只会把自己当内网，出不去。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（2 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>WAN 口</dt>
+                <dd>路由器的「外网口」，一般接光猫或宽带线。</dd>
+              </div>
+              <div class="term-item">
+                <dt>LAN 口</dt>
+                <dd>路由器的「内网口」，一般接电脑、交换机等自家设备。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 3</span>
+    <span class="cause-name">路由器卡死或过热：无线还广播，但已经不再转发数据</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>摸路由器是不是很烫；</li>
+          <li>看路由器指示灯是否异常；</li>
+          <li>用手机流量确认宽带公告之外没有问题。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>拔掉路由器电源 30 秒再开；</li>
+          <li>把它挪到通风处，不要压在被子或杂物上；</li>
+          <li>如果每次都是运行一段时间就断，考虑更换或报修。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>路由器长期不重启、散热不好时，可能搜到 Wi-Fi 却上不了网；这时光猫其实正常。</p>
+    </div>
+  </div>
+</details>
+
+  </div>
+  <details class="source-box">
+  <summary>这条案例的依据 / 来源（1）</summary>
+  <ul class="source-list">
+        <li>
+          <div class="source-title">通用排障笔记（没有直接官方原文的条目）</div>
+          <div class="source-meta">项目组 · 按常见网络原理和项目组经验整理；来源标注为项目组，不冒充官方文件，答辩前需要再核对。</div>
+        </li>
+  </ul>
+</details>
+
+</article>
+
+<div class="detail-actions">
+  <a class="text-link" href="search.html?q=%E5%AE%B6%E9%87%8C%E6%89%80%E6%9C%89%E6%89%8B%E6%9C%BA%E9%83%BD%E4%B8%8A%E4%B8%8D%E4%BA%86%E7%BD%91%EF%BC%8C%E4%BD%86+Wi-Fi+%E4%BF%A1%E5%8F%B7%E8%BF%98%E5%9C%A8">用这个情况搜一遍 →</a>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+</body>
+</html>

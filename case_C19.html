@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>路由器只有电源灯亮，Wi-Fi 搜不到 · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page results-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<a class="back-link" href="cases.html">← 回案例库</a>
+<div class="query-block">
+  <span class="eyebrow">案例 C19 · 管理</span>
+  <h1 class="case-detail-title">路由器只有电源灯亮，Wi-Fi 搜不到</h1>
+</div>
+<article class="case-card main-case" id="C19">
+  <div class="case-head">
+    <span class="case-code">C19</span>
+    <div>
+      <p class="case-category">管理 · 路由器 / 光猫</p>
+      <h2>路由器只有电源灯亮，Wi-Fi 搜不到</h2>
+    </div>
+  </div>
+  <p class="case-short">手机离路由器很近，但 Wi-Fi 列表里就是没有它；路由器看起来只亮着一颗电源灯。</p>
+  <figure class="net-path-wrap">
+  <div class="net-path" aria-hidden="true">
+    <span class="net-node">你的设备</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">Wi‑Fi / 网线</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">路由器</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">光猫 / 宽带</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">互联网</span>
+  </div>
+  <figcaption>网络路径示意：某一小段断了，后面的就不通。先按上面的「先确认」找是哪一段，别一次把所有设置都改掉。</figcaption>
+</figure>
+
+  <div class="cause-list">
+      <details class="cause" open>
+  <summary class="cause-summary">
+    <span class="cause-number">可能 1</span>
+    <span class="cause-name">路由器还没启动完，或者死机了</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>看说明书，正常情况下电源、Internet、Wi-Fi 灯各亮哪些；</li>
+          <li>等 1 分钟再看手机有没有搜到。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>拔电源 30 秒再插上，等 1 分钟；</li>
+          <li>用针按住复位孔 5–10 秒恢复出厂（会清掉配置，先确认宽带账号）。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>路由器上电启动要几十秒；长时间运行卡住也会只剩电源灯。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（1 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>重置（复位）</dt>
+                <dd>把设备恢复到出厂状态，原来的 Wi-Fi、账号、设置都会清掉。重置前先确认说明书。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 2</span>
+    <span class="cause-name">电源适配器不够力/松了，或者路由器过热</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>摸适配器和路由器是否很烫；</li>
+          <li>看适配器上的输出电压/电流是不是和说明书一致；</li>
+          <li>换插座试。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>换回原装适配器并插紧；</li>
+          <li>放到通风处冷却后再试；</li>
+          <li>适配器不配套就换一个电流足够的。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>适配器供电不足时，路由器可能只能亮电源灯，无线部分起不来。</p>
+    </div>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 3</span>
+    <span class="cause-name">无线功能被关了，或者路由器进入了 AP 模式、上级网线没通</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>用网线连电脑，访问网关看无线是否开启；</li>
+          <li>看 2.4G/5G 是不是只消失了一个；</li>
+          <li>看有没有动过复位/固件升级。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>在管理页重新开启无线（两个频段都检查）；</li>
+          <li>确认路由器没有处于 AP 模式且上级网络正常；</li>
+          <li>必要时恢复出厂设置后重新配置。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>管理设置里可以单独关掉无线；也可能只关掉了某个频段，手机没看到。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（2 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>AP 模式 / 桥接模式</dt>
+                <dd>让第二台路由器只负责发 Wi-Fi，不再自己分配一层网络。这样能去掉多出来的一层 NAT。</dd>
+              </div>
+              <div class="term-item">
+                <dt>默认网关</dt>
+                <dd>设备要访问外面的网络时，第一个要找的是谁。家里一般就是路由器。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+  </div>
+  <details class="source-box">
+  <summary>这条案例的依据 / 来源（1）</summary>
+  <ul class="source-list">
+        <li>
+          <div class="source-title">通用排障笔记（没有直接官方原文的条目）</div>
+          <div class="source-meta">项目组 · 按常见网络原理和项目组经验整理；来源标注为项目组，不冒充官方文件，答辩前需要再核对。</div>
+        </li>
+  </ul>
+</details>
+
+</article>
+
+<div class="detail-actions">
+  <a class="text-link" href="search.html?q=%E8%B7%AF%E7%94%B1%E5%99%A8%E5%8F%AA%E6%9C%89%E7%94%B5%E6%BA%90%E7%81%AF%E4%BA%AE%EF%BC%8CWi-Fi+%E6%90%9C%E4%B8%8D%E5%88%B0">用这个情况搜一遍 →</a>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+</body>
+</html>

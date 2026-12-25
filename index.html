@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>网络排障小抄 · 手机版</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<section class="mobile-hero">
+  <p class="eyebrow">智能家居 / 网络 / 机房 · 现场速查</p>
+  <h1>现在哪里<br>不对？</h1>
+  <p class="mobile-lead">用你自己的话写，不用管术语。<br>我先给做法，再解释为什么。</p>
+  <form class="search-form " action="search.html" method="get">
+  <label class="sr-only" for="q">描述你遇到的网络问题</label>
+  <textarea id="q" name="q" rows="3" maxlength="120"
+            placeholder="比如：摄像头一直显示离线"></textarea>
+  <button class="btn btn-primary" type="submit">查一下</button>
+</form>
+<div class="quick-list" aria-label="常见问题">
+  <span class="quick-label">不知道怎么写？点一个：</span>
+    <a class="chip" href="search.html?q=%E6%91%84%E5%83%8F%E5%A4%B4%E4%B8%80%E7%9B%B4%E6%98%BE%E7%A4%BA%E8%AE%BE%E5%A4%87%E7%A6%BB%E7%BA%BF">摄像头离线</a>
+    <a class="chip" href="search.html?q=%E6%96%B0%E4%B9%B0%E7%9A%84%E6%99%BA%E8%83%BD%E8%AE%BE%E5%A4%87%E6%90%9C%E4%B8%8D%E5%88%B0WiFi">新设备配不上网</a>
+    <a class="chip" href="search.html?q=%E8%BF%9E%E4%B8%8AWiFi%E4%BD%86%E7%BD%91%E9%A1%B5%E6%89%93%E4%B8%8D%E5%BC%80">连上 Wi-Fi 却上不了网</a>
+    <a class="chip" href="search.html?q=%E8%AE%BE%E5%A4%87%E6%97%B6%E5%A5%BD%E6%97%B6%E5%9D%8F%E7%BB%8F%E5%B8%B8%E6%8E%89%E7%BA%BF">设备老掉线</a>
+    <a class="chip" href="search.html?q=WiFi%E4%BF%A1%E5%8F%B7%E6%BB%A1%E6%A0%BC%E7%BD%91%E9%80%9F%E5%BE%88%E6%85%A2">网速特别慢</a>
+    <a class="chip" href="search.html?q=%E6%8D%A2%E4%BA%86%E6%96%B0%E8%B7%AF%E7%94%B1%E5%99%A8%E4%B9%8B%E5%90%8E%E6%97%A7%E8%AE%BE%E5%A4%87%E5%85%A8%E6%8E%89%E7%BA%BF">改路由器后全掉线</a>
+    <a class="chip" href="search.html?q=%E8%B7%AF%E7%94%B1%E5%99%A8%E6%8F%90%E7%A4%BAIP%E5%9C%B0%E5%9D%80%E5%86%B2%E7%AA%81">提示 IP 冲突</a>
+    <a class="chip" href="search.html?q=192.168.1.1%E6%89%93%E4%B8%8D%E5%BC%80">进不了路由器后台</a>
+</div>
+
+  <div class="mobile-bottom-links">
+    <a href="cases.html">看全部 21 条案例 →</a>
+    <a href="glossary.html">小白术语表 →</a>
+    <a href="systems.html">不同系统怎么查 →</a>
+    <a href="howto.html">常用操作：查看 IP / 改 DNS →</a>
+    <a href="triage_start.html">不知道怎么说？点选三项 →</a>
+  </div>
+  <p class="tiny-note">答案只在电脑本地，不传到网上；不用登录，不会替你把路由器恢复出厂设置。</p>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>所有设备、所有连接都慢 · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page triage-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<a class="back-link" href="triage_slow_how.html">← 上一题</a>
+<p class="eyebrow">点选式排查 · 不用先写一段话</p>
+<h1 class="triage-title">所有设备、所有连接都慢</h1>
+
+  <p class="triage-summary">如果连有线都慢，优先怀疑宽带带宽、运营商线路或路由器本身，不要先改 DNS。</p>
+  <figure class="net-path-wrap">
+  <div class="net-path" aria-hidden="true">
+    <span class="net-node">你的设备</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">Wi‑Fi / 网线</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">路由器</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">光猫 / 宽带</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">互联网</span>
+  </div>
+  <figcaption>网络路径示意：某一小段断了，后面的就不通。先按上面的「先确认」找是哪一段，别一次把所有设置都改掉。</figcaption>
+</figure>
+
+  <section class="triage-result">
+    <h2>先这样做</h2>
+    <ol class="triage-steps">
+<li>在路由器旁边用电脑插网线测速，再用 Wi‑Fi 测速，比较差距。</li><li>看家里是否有人正在下载/上传/看 4K 视频；暂停后再测。</li><li>看光猫/路由器是否过热，重启 30 秒后再测。</li><li>如果插网线也达不到套餐速度，用运营商 App 查宽带，报修线路。</li>    </ol>
+      <h2>案例库里有更完整的步骤</h2>
+      <div class="other-list">
+          <a class="other-card" href="case_C08.html">
+            <span class="other-code">C08</span>
+            <span class="other-main">
+              <strong>Wi-Fi 信号满格，网速还是很慢</strong>
+              <span>信号格是满的，可打开网页、看视频都要转半天。</span>
+            </span>
+            <span class="other-arrow">→</span>
+          </a>
+      </div>
+<p class="small-note">测速网站下载的东西不一定代表全部带宽；以同一时段多次测速为准。</p>  </section>
+  <div class="triage-actions">
+    <a class="btn btn-primary" href="triage_start.html">再选一次</a>
+    <a class="text-link" href="index.html">自己描述 →</a>
+  </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+</body>
+</html>

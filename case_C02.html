@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>换了路由器，或改了 Wi-Fi 名和密码以后，旧智能设备全离线 · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page results-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<a class="back-link" href="cases.html">← 回案例库</a>
+<div class="query-block">
+  <span class="eyebrow">案例 C02 · 配网</span>
+  <h1 class="case-detail-title">换了路由器，或改了 Wi-Fi 名和密码以后，旧智能设备全离线</h1>
+</div>
+<article class="case-card main-case" id="C02">
+  <div class="case-head">
+    <span class="case-code">C02</span>
+    <div>
+      <p class="case-category">配网 · 原有智能设备 / 智能摄像头 / 智能插座 / 智能音箱</p>
+      <h2>换了路由器，或改了 Wi-Fi 名和密码以后，旧智能设备全离线</h2>
+    </div>
+  </div>
+  <p class="case-short">手机用新的 Wi-Fi 正常，之前好好的智能设备却找不到原来的网络了。</p>
+  <figure class="net-path-wrap">
+  <div class="net-path" aria-hidden="true">
+    <span class="net-node">你的设备</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">Wi‑Fi / 网线</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">路由器</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">光猫 / 宽带</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">互联网</span>
+  </div>
+  <figcaption>网络路径示意：某一小段断了，后面的就不通。先按上面的「先确认」找是哪一段，别一次把所有设置都改掉。</figcaption>
+</figure>
+
+  <div class="cause-list">
+      <details class="cause" open>
+  <summary class="cause-summary">
+    <span class="cause-number">可能 1</span>
+    <span class="cause-name">设备还记着旧 Wi-Fi 的名字和密码</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>对比现在 Wi-Fi 的名字、密码，跟装设备时是不是一样；</li>
+          <li>看 App 里是不是所有旧设备都离线。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>按说明书把设备重置，再重新添加（会清掉原来的设置）；</li>
+          <li>如果只是改名，可以先临时改回原来的 Wi-Fi 名和密码验证一下，确认原因后再决定怎么换。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>大多数旧设备只会去连它当初记住的 SSID 和密码，不会自己知道你把名字改了。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（2 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>SSID</dt>
+                <dd>就是 Wi-Fi 的名字，比如「CMCC-abc」。</dd>
+              </div>
+              <div class="term-item">
+                <dt>重置（复位）</dt>
+                <dd>把设备恢复到出厂状态，原来的 Wi-Fi、账号、设置都会清掉。重置前先确认说明书。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 2</span>
+    <span class="cause-name">新路由器默认打开「双频合一」或用上 WPA3</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>看新路由器无线设置里有没有「双频合一」；</li>
+          <li>看加密方式是不是 WPA3 或 WPA2/WPA3 混合。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>关掉双频合一，给 2.4G 一个单独的名字；</li>
+          <li>加密方式改成 WPA2（或 WPA/WPA2 混合）再试。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>新路由器会把 2.4G 和 5G 合并成一个名字，有的旧设备只认 WPA2，不认新的 WPA3。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（3 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>双频合一</dt>
+                <dd>路由器把 2.4G 和 5G 两种 Wi-Fi 合成一个名字。手机有时会自己跳，但有些智能设备会选错。</dd>
+              </div>
+              <div class="term-item">
+                <dt>2.4 GHz Wi-Fi</dt>
+                <dd>Wi-Fi 的一条频段。速度相对慢，但穿墙比较好。很多智能家居小设备只认这一条。</dd>
+              </div>
+              <div class="term-item">
+                <dt>WPA2</dt>
+                <dd>Wi-Fi 密码的加密方式。老一点的智能设备通常只认 WPA2，不认新的 WPA3。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+      <details class="cause" >
+  <summary class="cause-summary">
+    <span class="cause-number">可能 3</span>
+    <span class="cause-name">手机连的是新 Wi-Fi，设备听不到：名字里有中文、空格或特殊符号</span>
+    <span class="cause-open">展开</span>
+  </summary>
+  <div class="cause-body">
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">1</span>先确认</h4>
+      <ul class="check-list">
+          <li>看新名字/新密码有没有空格、中文、emoji；</li>
+          <li>换一个英文数字的短名称再试。</li>
+      </ul>
+    </div>
+    <div class="step-group">
+      <h4 class="step-heading"><span class="step-mark">2</span>再这样处理</h4>
+      <ol class="fix-list">
+          <li>把 2.4G 的名称和密码临时改成英文加数字；</li>
+          <li>重新给一台设备配网，确认是否恢复。</li>
+      </ol>
+    </div>
+    <div class="why-box">
+      <h4>为什么会这样</h4>
+      <p>某些固件对 Wi-Fi 名字和密码的字符有限制；手机无所谓，设备却会拒绝。</p>
+    </div>
+      <details class="term-box">
+        <summary>不会的词，点开看（1 个）</summary>
+        <dl class="term-list">
+              <div class="term-item">
+                <dt>SSID</dt>
+                <dd>就是 Wi-Fi 的名字，比如「CMCC-abc」。</dd>
+              </div>
+        </dl>
+      </details>
+  </div>
+</details>
+
+  </div>
+  <details class="source-box">
+  <summary>这条案例的依据 / 来源（2）</summary>
+  <ul class="source-list">
+        <li>
+          <div class="source-title">What should I do if I fail to configure the Tapo devices</div>
+          <div class="source-meta">TP-Link · Tapo 官方 FAQ；配网失败、找不到 Wi-Fi 时提到设备只支持 2.4GHz 等。</div>
+<a href="https://www.tp-link.com/ar/support/faq/2875/" target="_blank" rel="noopener">打开原文 ↗</a>        </li>
+        <li>
+          <div class="source-title">Deco Smart Home Setup: Settings to Prevent &amp; Fix Connection / Dropping Issues</div>
+          <div class="source-meta">TP-Link · 官方说明：很多 IoT 设备只支持 2.4GHz，Mesh 漫游和弱信号可能引起配网或掉线问题。</div>
+<a href="https://www.tp-link.com/my/support/faq/4420/" target="_blank" rel="noopener">打开原文 ↗</a>        </li>
+  </ul>
+</details>
+
+</article>
+
+<div class="detail-actions">
+  <a class="text-link" href="search.html?q=%E6%8D%A2%E4%BA%86%E8%B7%AF%E7%94%B1%E5%99%A8%EF%BC%8C%E6%88%96%E6%94%B9%E4%BA%86+Wi-Fi+%E5%90%8D%E5%92%8C%E5%AF%86%E7%A0%81%E4%BB%A5%E5%90%8E%EF%BC%8C%E6%97%A7%E6%99%BA%E8%83%BD%E8%AE%BE%E5%A4%87%E5%85%A8%E7%A6%BB%E7%BA%BF">用这个情况搜一遍 →</a>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+</body>
+</html>

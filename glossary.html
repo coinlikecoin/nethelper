@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小白术语表 · 网络排障小抄</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="android_extra.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152C32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+</head>
+<body class="mobile-page inner-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-name">网络排障</span>
+      <span class="brand-mark">小抄</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="cases.html">案例库</a>
+      <a href="glossary.html">术语</a>
+      <a href="systems.html">系统</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+<section class="page-head">
+  <p class="eyebrow">小白术语表</p>
+  <h1>听不懂的词，<br>查一下。</h1>
+  <p class="page-lead">都是人话。先把事做完，再慢慢知道它叫什么。</p>
+</section>
+
+<form class="glossary-search" action="glossary.html" method="get">
+  <label class="sr-only" for="term-q">搜一个术语</label>
+  <input id="term-q" name="q" type="search" value="" placeholder="搜一下：DNS、DHCP、双频合一…">
+  <button class="btn btn-primary" type="submit">搜术语</button>
+</form>
+<p class="glossary-count">共 38 个词</p>
+
+<div class="glossary-grid">
+    <article class="glossary-item" id="2.4G">
+      <h2>2.4 GHz Wi-Fi</h2>
+      <p>Wi-Fi 的一条频段。速度相对慢，但穿墙比较好。很多智能家居小设备只认这一条。</p>
+    </article>
+    <article class="glossary-item" id="5G">
+      <h2>5 GHz Wi-Fi</h2>
+      <p>Wi-Fi 的另一条频段。速度更快，但穿墙差一些。注意：这里的 5G 是 Wi-Fi，跟手机卡上的 5G 不是一回事。</p>
+    </article>
+    <article class="glossary-item" id="SSID">
+      <h2>SSID</h2>
+      <p>就是 Wi-Fi 的名字，比如「CMCC-abc」。</p>
+    </article>
+    <article class="glossary-item" id="双频合一">
+      <h2>双频合一</h2>
+      <p>路由器把 2.4G 和 5G 两种 Wi-Fi 合成一个名字。手机有时会自己跳，但有些智能设备会选错。</p>
+    </article>
+    <article class="glossary-item" id="WPA2">
+      <h2>WPA2</h2>
+      <p>Wi-Fi 密码的加密方式。老一点的智能设备通常只认 WPA2，不认新的 WPA3。</p>
+    </article>
+    <article class="glossary-item" id="DHCP">
+      <h2>DHCP</h2>
+      <p>路由器自动给设备发 IP 地址的一个服务。它停了，设备就不知道该用哪个地址。</p>
+    </article>
+    <article class="glossary-item" id="IP-地址">
+      <h2>IP 地址</h2>
+      <p>设备在网络里的门牌号，比如 192.168.1.23。同一个网络里不能有两台设备用同一个。</p>
+    </article>
+    <article class="glossary-item" id="子网掩码">
+      <h2>子网掩码</h2>
+      <p>用来判断两个地址是不是在同一个网段。填错会把「隔壁」当成「马路对面」，设备就出不去了。</p>
+    </article>
+    <article class="glossary-item" id="网关">
+      <h2>默认网关</h2>
+      <p>设备要访问外面的网络时，第一个要找的是谁。家里一般就是路由器。</p>
+    </article>
+    <article class="glossary-item" id="DNS">
+      <h2>DNS</h2>
+      <p>把网址翻译成 IP 地址的通讯录。它出问题时，常见现象是「网页打不开，但 QQ、微信能发消息」。</p>
+    </article>
+    <article class="glossary-item" id="AP-隔离">
+      <h2>AP 隔离（客户端隔离）</h2>
+      <p>路由器让同一个 Wi-Fi 下的设备互相看不见。每台设备都能上网，但不能互相访问。</p>
+    </article>
+    <article class="glossary-item" id="访客网络">
+      <h2>访客网络</h2>
+      <p>给客人用的 Wi-Fi，通常跟家里的设备隔开，不能互访。</p>
+    </article>
+    <article class="glossary-item" id="NAT">
+      <h2>NAT</h2>
+      <p>路由器把家里多台设备的地址，换成运营商给的一个公网地址，再一起上网。</p>
+    </article>
+    <article class="glossary-item" id="双重-NAT">
+      <h2>双重 NAT</h2>
+      <p>光猫和路由器各自做一次地址转换。上网通常可以，但从外网访问家里的摄像头就更容易失败。</p>
+    </article>
+    <article class="glossary-item" id="AP-模式">
+      <h2>AP 模式 / 桥接模式</h2>
+      <p>让第二台路由器只负责发 Wi-Fi，不再自己分配一层网络。这样能去掉多出来的一层 NAT。</p>
+    </article>
+    <article class="glossary-item" id="MAC-地址">
+      <h2>MAC 地址</h2>
+      <p>网卡出厂时带的物理编号，像设备的身份证号。路由器可以按它来禁网或固定 IP。</p>
+    </article>
+    <article class="glossary-item" id="169.254-地址">
+      <h2>169.254.x.x 地址</h2>
+      <p>设备没找 DHCP 要到地址时，自己随手选的临时地址。看到它，通常说明「没有拿到 IP」。</p>
+    </article>
+    <article class="glossary-item" id="信道">
+      <h2>信道</h2>
+      <p>Wi-Fi 的无线频道。2.4G 常见信道是 1、6、11；邻居都挤在一起就更容易慢。</p>
+    </article>
+    <article class="glossary-item" id="Mesh">
+      <h2>Mesh 组网</h2>
+      <p>用一个主路由加几个子节点，把大房子铺满 Wi-Fi。设备可能死抓着远处那个弱的节点不放。</p>
+    </article>
+    <article class="glossary-item" id="Zigbee">
+      <h2>Zigbee</h2>
+      <p>智能家居常用的一种短距离无线协议。很多传感器、开关不能直接连 Wi-Fi，要先连一个网关。</p>
+    </article>
+    <article class="glossary-item" id="Matter">
+      <h2>Matter</h2>
+      <p>让不同品牌的智能设备能互相认的一种新标准。</p>
+    </article>
+    <article class="glossary-item" id="网页认证">
+      <h2>网页认证（Captive Portal）</h2>
+      <p>连上 Wi-Fi 后，还要在浏览器里输入账号或点同意才能上网。校园网、酒店常见。</p>
+    </article>
+    <article class="glossary-item" id="端口转发">
+      <h2>端口转发</h2>
+      <p>在路由器上开一个门牌，让外网访问家里某台设备的某个服务。地址变了或不通，门就找不到了。</p>
+    </article>
+    <article class="glossary-item" id="CGNAT">
+      <h2>CGNAT</h2>
+      <p>运营商不给每户独立的公网 IP，而是很多用户共用一个出口。这样从外网主动连回家会很难。</p>
+    </article>
+    <article class="glossary-item" id="DHCP-保留">
+      <h2>DHCP 保留 / 静态绑定</h2>
+      <p>在路由器里把某台设备的 MAC 地址和某个 IP 固定搭配，让它每次重启都拿到同一个地址。</p>
+    </article>
+    <article class="glossary-item" id="ping">
+      <h2>ping</h2>
+      <p>往对方发一个很小的探测包，看它回不回来。注意：很多服务器或防火墙会故意不理 ping，所以 ping 不通不等于上不了网。</p>
+    </article>
+    <article class="glossary-item" id="ICMP">
+      <h2>ICMP</h2>
+      <p>ping 和 traceroute 常用的一种网络消息协议。有些路由设备会把它挡掉。</p>
+    </article>
+    <article class="glossary-item" id="WAN">
+      <h2>WAN 口</h2>
+      <p>路由器的「外网口」，一般接光猫或宽带线。</p>
+    </article>
+    <article class="glossary-item" id="LAN">
+      <h2>LAN 口</h2>
+      <p>路由器的「内网口」，一般接电脑、交换机等自家设备。</p>
+    </article>
+    <article class="glossary-item" id="光猫">
+      <h2>光猫</h2>
+      <p>运营商装的、把光纤信号转成网线的设备。</p>
+    </article>
+    <article class="glossary-item" id="DHCP-地址池">
+      <h2>DHCP 地址池</h2>
+      <p>路由器可以分给设备的 IP 地址范围。池子满了，后来的设备就可能拿不到地址。</p>
+    </article>
+    <article class="glossary-item" id="静态-IP">
+      <h2>静态 IP / 手动地址</h2>
+      <p>不由路由器自动分配，而是人为给设备写死一个固定地址。写错就可能冲突或上不了网。</p>
+    </article>
+    <article class="glossary-item" id="WAN-IP">
+      <h2>WAN IP</h2>
+      <p>路由器从光猫/运营商那边拿到的地址，是它对外的那张脸。</p>
+    </article>
+    <article class="glossary-item" id="配对模式">
+      <h2>配对模式</h2>
+      <p>很多设备要先长按按键，让指示灯快闪，才会安心等 App 来连接。</p>
+    </article>
+    <article class="glossary-item" id="重置">
+      <h2>重置（复位）</h2>
+      <p>把设备恢复到出厂状态，原来的 Wi-Fi、账号、设置都会清掉。重置前先确认说明书。</p>
+    </article>
+    <article class="glossary-item" id="PPPoE">
+      <h2>PPPoE</h2>
+      <p>需要输入宽带账号和密码上网的拨号方式。路由器被重置后，常常要把宽带账号密码重新填回去。</p>
+    </article>
+    <article class="glossary-item" id="宽带账号">
+      <h2>宽带账号</h2>
+      <p>运营商给你家的上网账号/密码，不是 Wi‑Fi 密码。重置路由器前最好先问清楚账号。</p>
+    </article>
+    <article class="glossary-item" id="智能网关">
+      <h2>智能网关</h2>
+      <p>智能家居的中枢：负责接 Zigbee、蓝牙等子设备，再把它们带到家里网络上；很多网关用网线接路由器。</p>
+    </article>
+</div>
+
+<p class="small-note">部分术语在结果卡的「不会的词，点开看」里也会随案例出现。</p>
+  </main>
+
+  <footer class="site-footer">
+    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
+    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+  </footer>
+<script src="glossary_filter.js"></script>
+</body>
+</html>
