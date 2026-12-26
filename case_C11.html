@@ -3,65 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
   <title>提示「IP 地址冲突」：两台设备抢了同一个地址 · 网络排障小抄</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="android_extra.css">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#152C32">
+<meta name="theme-color" content="#F6F4EF">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="pwa.js" defer></script>
 </head>
 <body class="mobile-page results-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
   <header class="site-header">
     <a class="brand" href="index.html">
-      <span class="brand-name">网络排障</span>
-      <span class="brand-mark">小抄</span>
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M4 10.4a12.5 12.5 0 0 1 16 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M7.2 14a8 8 0 0 1 9.6 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="12" cy="18" r="1.4" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">网络排障小抄</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
-        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="triage_start.html">排查向导</a>
       <a href="cases.html">案例库</a>
+      <a href="howto.html">常用操作</a>
       <a href="glossary.html">术语</a>
-      <a href="systems.html">系统</a>
     </nav>
   </header>
 
-  <main class="site-main">
+  <main class="site-main" id="main">
 <a class="back-link" href="cases.html">← 回案例库</a>
 <div class="query-block">
   <span class="eyebrow">案例 C11 · 地址</span>
   <h1 class="case-detail-title">提示「IP 地址冲突」：两台设备抢了同一个地址</h1>
 </div>
 <article class="case-card main-case" id="C11">
-  <div class="case-head">
-    <span class="case-code">C11</span>
-    <div>
-      <p class="case-category">地址 · 电脑 / 手机 / 智能设备 / 打印机</p>
-      <h2>提示「IP 地址冲突」：两台设备抢了同一个地址</h2>
-    </div>
-  </div>
+  <header class="case-head">
+    <p class="case-meta"><span class="case-code">C11</span><span class="case-category">地址</span></p>
+    <h2>提示「IP 地址冲突」：两台设备抢了同一个地址</h2>
+  </header>
   <p class="case-short">系统说局域网里有另一个设备正在用你的 IP，或者网络偶尔通、偶尔断。</p>
-  <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
-  </div>
-  <figcaption>网络路径示意：某一小段断了，后面的就不通。先按上面的「先确认」找是哪一段，别一次把所有设置都改掉。</figcaption>
-</figure>
-
   <div class="cause-list">
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
     <span class="cause-name">两台设备被手动设成了同一个静态 IP</span>
-    <span class="cause-open">展开</span>
+    <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
     <div class="step-group">
@@ -83,7 +74,7 @@
       <p>同一个网络里 IP 就像门牌号，不能两个房间挂一样的号；数据会送错到另一台。</p>
     </div>
       <details class="term-box">
-        <summary>不会的词，点开看（3 个）</summary>
+        <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
               <div class="term-item">
                 <dt>IP 地址</dt>
@@ -106,7 +97,7 @@
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
     <span class="cause-name">手动设的地址落进了路由器自动分配的地址池，后来被分给别的设备</span>
-    <span class="cause-open">展开</span>
+    <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
     <div class="step-group">
@@ -128,7 +119,7 @@
       <p>路由器不知道你手动占用了地址，照样会把它分给别人。</p>
     </div>
       <details class="term-box">
-        <summary>不会的词，点开看（3 个）</summary>
+        <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
               <div class="term-item">
                 <dt>DHCP 地址池</dt>
@@ -151,7 +142,7 @@
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
     <span class="cause-name">设备换了网络/分配了旧地址，或者路由器缓存没刷新</span>
-    <span class="cause-open">展开</span>
+    <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
     <div class="step-group">
@@ -174,7 +165,7 @@
       <p>新接入的设备可能拿到了旧的地址，或者路由器的租约表还没更新。</p>
     </div>
       <details class="term-box">
-        <summary>不会的词，点开看（1 个）</summary>
+        <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
               <div class="term-item">
                 <dt>DHCP</dt>
@@ -186,8 +177,26 @@
 </details>
 
   </div>
+  <details class="path-box">
+    <summary>看网络路径示意</summary>
+    <figure class="net-path-wrap">
+  <div class="net-path" aria-hidden="true">
+    <span class="net-node">你的设备</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">Wi‑Fi / 网线</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">路由器</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">光猫 / 宽带</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">互联网</span>
+  </div>
+  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+</figure>
+
+  </details>
   <details class="source-box">
-  <summary>这条案例的依据 / 来源（2）</summary>
+  <summary>依据来源 · 2 条</summary>
   <ul class="source-list">
         <li>
           <div class="source-title">RFC 2131: Dynamic Host Configuration Protocol</div>
@@ -208,8 +217,8 @@
   </main>
 
   <footer class="site-footer">
-    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
-    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+    <span>本地运行 · 不上传输入 · 不用登录 · 离线版</span>
+    <span><a href="systems.html">系统速查</a> · 排障步骤只是线索，改设置前先记下原样。</span>
   </footer>
 </body>
 </html>

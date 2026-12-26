@@ -3,65 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
   <title>电脑或手机的地址变成 169.254.x.x，拿不到 IP · 网络排障小抄</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="android_extra.css">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#152C32">
+<meta name="theme-color" content="#F6F4EF">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="pwa.js" defer></script>
 </head>
 <body class="mobile-page results-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
   <header class="site-header">
     <a class="brand" href="index.html">
-      <span class="brand-name">网络排障</span>
-      <span class="brand-mark">小抄</span>
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M4 10.4a12.5 12.5 0 0 1 16 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M7.2 14a8 8 0 0 1 9.6 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="12" cy="18" r="1.4" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">网络排障小抄</span>
     </a>
     <nav class="site-nav" aria-label="主导航">
-        <span class="standalone-tag">单机版 · 无需扫码</span>
+      <a href="triage_start.html">排查向导</a>
       <a href="cases.html">案例库</a>
+      <a href="howto.html">常用操作</a>
       <a href="glossary.html">术语</a>
-      <a href="systems.html">系统</a>
     </nav>
   </header>
 
-  <main class="site-main">
+  <main class="site-main" id="main">
 <a class="back-link" href="cases.html">← 回案例库</a>
 <div class="query-block">
   <span class="eyebrow">案例 C10 · 地址</span>
   <h1 class="case-detail-title">电脑或手机的地址变成 169.254.x.x，拿不到 IP</h1>
 </div>
 <article class="case-card main-case" id="C10">
-  <div class="case-head">
-    <span class="case-code">C10</span>
-    <div>
-      <p class="case-category">地址 · 电脑 / 手机 / 打印机 / 智能设备</p>
-      <h2>电脑或手机的地址变成 169.254.x.x，拿不到 IP</h2>
-    </div>
-  </div>
+  <header class="case-head">
+    <p class="case-meta"><span class="case-code">C10</span><span class="case-category">地址</span></p>
+    <h2>电脑或手机的地址变成 169.254.x.x，拿不到 IP</h2>
+  </header>
   <p class="case-short">设备连上了 Wi-Fi / 网线，但地址不是正常的 192.168.x.x，而是 169.254 开头。</p>
-  <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
-  </div>
-  <figcaption>网络路径示意：某一小段断了，后面的就不通。先按上面的「先确认」找是哪一段，别一次把所有设置都改掉。</figcaption>
-</figure>
-
   <div class="cause-list">
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
     <span class="cause-name">DHCP 没开，或地址池已经分完了</span>
-    <span class="cause-open">展开</span>
+    <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
     <div class="step-group">
@@ -85,7 +76,7 @@
       <p>设备本来应该向路由器要地址；DHCP 服务停了或地址池满了，它只能给自己一个 169.254 的临时地址。</p>
     </div>
       <details class="term-box">
-        <summary>不会的词，点开看（3 个）</summary>
+        <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
               <div class="term-item">
                 <dt>DHCP</dt>
@@ -108,7 +99,7 @@
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
     <span class="cause-name">设备用了手动 IP，改错了（比如 IP、掩码、网关不配套）</span>
-    <span class="cause-open">展开</span>
+    <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
     <div class="step-group">
@@ -131,7 +122,7 @@
       <p>本机被设成静态 IP 后，就不再向 DHCP 要地址；填错会把自己放错网段，或者跟别人的地址打架。</p>
     </div>
       <details class="term-box">
-        <summary>不会的词，点开看（3 个）</summary>
+        <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
               <div class="term-item">
                 <dt>静态 IP / 手动地址</dt>
@@ -154,7 +145,7 @@
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
     <span class="cause-name">连接本身没建立：Wi-Fi 没对、网线松了或接口坏了</span>
-    <span class="cause-open">展开</span>
+    <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
     <div class="step-group">
@@ -178,7 +169,7 @@
       <p>还没真正连到路由器，当然也拿不到 DHCP 地址。</p>
     </div>
       <details class="term-box">
-        <summary>不会的词，点开看（1 个）</summary>
+        <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
               <div class="term-item">
                 <dt>DHCP</dt>
@@ -190,8 +181,26 @@
 </details>
 
   </div>
+  <details class="path-box">
+    <summary>看网络路径示意</summary>
+    <figure class="net-path-wrap">
+  <div class="net-path" aria-hidden="true">
+    <span class="net-node">你的设备</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">Wi‑Fi / 网线</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">路由器</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">光猫 / 宽带</span>
+    <span class="net-link"><i class="net-packet"></i></span>
+    <span class="net-node">互联网</span>
+  </div>
+  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+</figure>
+
+  </details>
   <details class="source-box">
-  <summary>这条案例的依据 / 来源（2）</summary>
+  <summary>依据来源 · 2 条</summary>
   <ul class="source-list">
         <li>
           <div class="source-title">Invalid IP Address 169.254.x.x - Microsoft Q&amp;A</div>
@@ -212,8 +221,8 @@
   </main>
 
   <footer class="site-footer">
-    <span>网络排障小抄 · v0.2 · 本地运行，不上传输入</span>
-    <span>排障步骤只是提示，实际情况还要结合设备说明书确认。</span>
+    <span>本地运行 · 不上传输入 · 不用登录 · 离线版</span>
+    <span><a href="systems.html">系统速查</a> · 排障步骤只是线索，改设置前先记下原样。</span>
   </footer>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* Offline cache for the 网络排障小抄 web/PWA version.
    No bulk precache in install: pages and the 24 MB model are cached on first
    successful use. This keeps activation fast on a slow connection. */
-const CACHE = "nethelper-pwa-v2";
+const CACHE = "nethelper-pwa-v3";
 const SHELL = [
   "./index.html", "./search.html", "./cases.html", "./glossary.html", "./systems.html",
   "./howto.html", "./triage_start.html", "./style.css", "./android_extra.css",
@@ -19,7 +19,13 @@ self.addEventListener("install", function (event) {
 });
 
 self.addEventListener("activate", function (event) {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches.keys()
+      .then(function (keys) {
+        return Promise.all(keys.filter(function (key) { return key !== CACHE; }).map(function (key) { return caches.delete(key); }));
+      })
+      .then(function () { return self.clients.claim(); })
+  );
 });
 
 self.addEventListener("fetch", function (event) {
