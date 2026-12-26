@@ -1,11 +1,13 @@
 /* Offline cache for the 网络排障小抄 web/PWA version.
    No bulk precache in install: pages and the 24 MB model are cached on first
    successful use. This keeps activation fast on a slow connection. */
-const CACHE = "nethelper-pwa-v3";
+const CACHE = "nethelper-pwa-v4";
 const SHELL = [
   "./index.html", "./search.html", "./cases.html", "./glossary.html", "./systems.html",
   "./howto.html", "./triage_start.html", "./style.css", "./android_extra.css",
-  "./search_core.js", "./search.js", "./glossary_filter.js", "./appdata.js",
+  "./search_core.js", "./search.js", "./glossary_filter.js",
+  "./appdata-cases.js", "./appdata-vocab-1.js", "./appdata-vocab-2.js", "./appdata-idf.js",
+  "./appdata-tfidf-docs-1.js", "./appdata-tfidf-docs-2.js", "./appdata-tfidf-docs-3.js", "./appdata-semantic.js",
   "./manifest.webmanifest", "./pwa.js", "./favicon.svg",
   "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"
 ];
