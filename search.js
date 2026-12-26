@@ -49,6 +49,8 @@
 
   async function getSemanticPipeline() {
     if (!semanticPipeline) {
+      window.__semanticError = null;
+      window.__semanticReady = false;
       semanticPipeline = (async function () {
         var mod = await import("./ai/transformers.web.js");
         var env = mod.env;
@@ -64,7 +66,10 @@
         var pipe = await mod.pipeline("feature-extraction", "bge-small-zh-v1.5", { dtype: "fp32" });
         window.__semanticReady = true;
         return pipe;
-      })();
+      })().catch(function (err) {
+        semanticPipeline = null;
+        throw err;
+      });
     }
     return await semanticPipeline;
   }
@@ -130,12 +135,16 @@
 
     var loading = document.createElement("p");
     loading.className = "android-note result-after-query";
-    loading.textContent = "正在加载本地 AI 语义模型，第一次会慢几秒…";
+    loading.textContent = "正在加载本地 AI 语义模型（首次约 24 MB，网慢可能要 1–2 分钟）…";
     root.appendChild(loading);
 
+    var semanticAttempt = semanticSearch(query);
     var result;
     try {
-      result = await semanticSearch(query);
+      result = await Promise.race([
+        semanticAttempt,
+        new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 4000); })
+      ]);
     } catch (err) {
       console.warn("semantic model failed, fallback to lexical:", err);
       window.__semanticError = String(err && err.stack || err);
@@ -144,6 +153,27 @@
         return { id: h.id, score: h.score, semantic: null };
       });
       result = { hits: lexicalHits, offTopic: false, lowConfidence: false, semantic: false };
+    }
+
+    if (!result) {
+      // Slow first download: show useful keyword candidates immediately, then
+      // re-render when the local semantic model finally finishes.
+      var lexicalHits = core.searchLex(query).slice(0, 3).map(function (h) {
+        return { id: h.id, score: h.score, semantic: null };
+      });
+      result = { hits: lexicalHits, offTopic: false, lowConfidence: false, semantic: false };
+      loading.dataset.modelPending = "1";
+      loading.textContent = "本地 AI 模型还在下载（首次约 24 MB，网慢可能要 1–2 分钟）。先看关键词候选，模型好了会自动重排。";
+      semanticAttempt.then(function (done) {
+        if (done && done.semantic && q === query) runSearch(query);
+      }).catch(function (err) {
+        console.warn("semantic model failed after timeout:", err);
+        window.__semanticError = String(err && err.stack || err);
+        if (q === query) {
+          var pendingNote = document.querySelector("[data-model-pending]");
+          if (pendingNote) pendingNote.textContent = "本地 AI 模型没加载成功，这次先用关键词候选；刷新页面可以重试。";
+        }
+      });
     }
 
     if (result.semantic) loading.remove();
@@ -170,7 +200,7 @@
         appendHtml('<div class="notice notice-warning result-after-query"><p>案例库里没有特别接近的情况。下面几条只是「相对像」，先别当成结论。</p></div>');
       }
     } else {
-      appendHtml('<p class="android-note result-after-query">现在这次用的是关键词候选，不是语义模型；等模型加载成功后会重新排序。</p>');
+      appendHtml('<p class="android-note result-after-query">现在这次用的是关键词候选，不是语义模型。</p>');
     }
 
     appendHtml('<p class="eyebrow result-eyebrow result-after-query">最像你的情况</p>');

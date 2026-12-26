@@ -1,7 +1,7 @@
 /* Offline cache for the 网络排障小抄 web/PWA version.
    No bulk precache in install: pages and the 24 MB model are cached on first
    successful use. This keeps activation fast on a slow connection. */
-const CACHE = "nethelper-pwa-v4";
+const CACHE = "nethelper-pwa-v5";
 const SHELL = [
   "./index.html", "./search.html", "./cases.html", "./glossary.html", "./systems.html",
   "./howto.html", "./triage_start.html", "./style.css", "./android_extra.css",
@@ -40,14 +40,29 @@ self.addEventListener("fetch", function (event) {
     const cache = await caches.open(CACHE);
     const hit = await cache.match(req, { ignoreSearch: true });
     if (hit) return hit;
+    let response;
     try {
-      const response = await fetch(req);
-      if (response && response.status === 200) await cache.put(req, response.clone());
-      return response;
+      response = await fetch(req);
     } catch (err) {
-      const fallback = await cache.match("./index.html");
-      if (fallback) return fallback;
+      // Only a navigation can use an HTML fallback. Returning index.html for a
+      // model or wasm request makes ONNX fail with a misleading parse error.
+      if (req.mode === "navigate") {
+        const fallback = await cache.match("./index.html");
+        if (fallback) return fallback;
+      }
+      console.warn("network fetch failed", req.url, err && err.name, err && err.message);
       throw err;
     }
+    if (response && response.status === 200) {
+      // Do not delay the response while a large model is being written to
+      // Cache Storage. On a slow GitHub Pages line that waits over 30 s and
+      // Chrome aborts the fetch. The original response streams immediately;
+      // the clone is cached in the background.
+      const copy = response.clone();
+      event.waitUntil(cache.put(req, copy).catch(function (err) {
+        console.warn("cache put failed", req.url, err && err.name, err && err.message);
+      }));
+    }
+    return response;
   })());
 });
