@@ -17,7 +17,7 @@
 1. 手机浏览器打开 <https://coinlikecoin.github.io/nethelper/>。
 2. 第一次联网打开后，等页面把本地模型和 WASM 缓存完。
 3. 之后断网也能重开搜索；可以「添加到主屏幕」当 App 用。
-4. 想装独立 App，则下载 Release 里的 `网络排障小抄_手机版_v0.4.apk`（Android 7+）。
+4. 想装独立 App，则下载 Release 里的 `nethelper-v0.4.apk`（Android 7+）。
 
 > 旧缓存还在时，刷新一次或关掉重开即可看到新版。
 
