@@ -52,7 +52,7 @@
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">远程访问功能没开，或摄像头没连上厂商的云服务</span>
+    <span class="cause-name">远程访问功能没开，或摄像头没连上厂商的云服务<span class="cause-path-tag">断点：互联网 / 目标服务</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -75,13 +75,17 @@
       <h4>为什么会这样</h4>
       <p>很多家用摄像头靠自己的云服务中转；只开本地访问，外网就看不到。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>前面几段都通，再查目的地：DNS、云绑定、端口或目标服务。这样不会因为最后一步没回应，就把家里内网设置全改一遍。</p>
+      </div>
   </div>
 </details>
 
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">双重 NAT 或 CGNAT，外网根本连不进你家</span>
+    <span class="cause-name">双重 NAT 或 CGNAT，外网根本连不进你家<span class="cause-path-tag">断点：光猫 / 宽带</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -105,6 +109,10 @@
       <h4>为什么会这样</h4>
       <p>光猫和路由器各做一次 NAT，或者运营商根本没给你独立公网 IP，端口转发就会失效。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看光猫和 WAN 口的出口通不通。家里 Wi‑Fi 满格只说明设备连上了路由器，不代表宽带已经接通。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 5 个</summary>
         <dl class="term-list">
@@ -136,7 +144,7 @@
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">端口转发还指着旧 IP，或者端口/协议填错</span>
+    <span class="cause-name">端口转发还指着旧 IP，或者端口/协议填错<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -159,6 +167,10 @@
       <h4>为什么会这样</h4>
       <p>摄像头的 IP 被路由器重新分配后，原来的转发规则就送到空地址了；端口、TCP/UDP 填错也连不上。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -183,18 +195,30 @@
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node" data-stage="device">
+        你的设备      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="access">
+        Wi‑Fi/网线      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="router">
+        路由器<span class="net-break-badge">③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="wan">
+        光猫/宽带<span class="net-break-badge">②</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="service">
+        互联网<span class="net-break-badge">①</span>      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">③</b>
+              路由器 <span class="net-break-short">地址 / 过滤 / 转发 / 管理</span></li>
+            <li><b class="net-break-pos">②</b>
+              光猫/宽带 <span class="net-break-short">WAN / 宽带 / 运营商</span></li>
+            <li><b class="net-break-pos">①</b>
+              互联网 <span class="net-break-short">DNS / 云服务 / 目标服务</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>

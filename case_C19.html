@@ -52,7 +52,7 @@
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">路由器还没启动完，或者死机了</span>
+    <span class="cause-name">路由器还没启动完，或者死机了<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -74,6 +74,10 @@
       <h4>为什么会这样</h4>
       <p>路由器上电启动要几十秒；长时间运行卡住也会只剩电源灯。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
@@ -89,7 +93,7 @@
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">电源适配器不够力/松了，或者路由器过热</span>
+    <span class="cause-name">电源适配器不够力/松了，或者路由器过热<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -113,13 +117,17 @@
       <h4>为什么会这样</h4>
       <p>适配器供电不足时，路由器可能只能亮电源灯，无线部分起不来。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
   </div>
 </details>
 
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">无线功能被关了，或者路由器进入了 AP 模式、上级网线没通</span>
+    <span class="cause-name">无线功能被关了，或者路由器进入了 AP 模式、上级网线没通<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -143,6 +151,10 @@
       <h4>为什么会这样</h4>
       <p>管理设置里可以单独关掉无线；也可能只关掉了某个频段，手机没看到。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -163,18 +175,26 @@
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node" data-stage="device">
+        你的设备      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="access">
+        Wi‑Fi/网线      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="router">
+        路由器<span class="net-break-badge">①②③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">①②③</b>
+              路由器 <span class="net-break-short">地址 / 过滤 / 转发 / 管理</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>

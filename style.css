@@ -736,3 +736,24 @@ body.mobile-page .site-main { padding-top: 30px; }
   .feedback button { flex: 1 1 0; }
   .howto-index { gap: 9px; }
 }
+
+/* Path atlas: map each possible cause to its break stage. */
+.cause-path-tag { display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px solid #e5c9af; border-radius: 999px; background: #fcf3e8; color: var(--accent-dark); font-size: 10.5px; font-weight: 600; line-height: 1.7; vertical-align: .12em; white-space: nowrap; }
+.path-reason { margin-top: 10px; padding: 10px 13px; border-left: 2px solid var(--primary); border-radius: 0 8px 8px 0; background: #f1f7f4; }
+.path-reason h4 { margin: 0 0 3px; color: var(--primary-dark); font-size: 12px; font-weight: 600; }
+.path-reason p { margin: 0; color: #40595d; font-size: 13.5px; line-height: 1.65; }
+.net-node.is-break { border-color: var(--accent); background: #fff3e7; color: var(--accent-dark); box-shadow: inset 0 0 0 1px rgba(201, 88, 50, .9); }
+.net-break-badge { display: inline-block; margin-left: 3px; color: var(--accent-dark); font-size: 10px; font-weight: 800; line-height: 1; }
+.net-node.is-break .net-break-badge { color: var(--accent-dark); }
+.net-break-legend { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line-strong); }
+.net-break-legend-title { margin: 0 0 5px; color: var(--muted); font-size: 12px; }
+.net-break-list { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; color: var(--ink); font-size: 12px; }
+.net-break-pos { margin-right: 2px; color: var(--accent-dark); }
+.net-break-short { color: var(--muted); font-size: 11px; }
+@media (max-width: 520px) {
+  .cause-path-tag { margin-left: 6px; font-size: 10px; }
+  .net-break-list { gap: 4px 10px; font-size: 11.5px; }
+  .net-node { padding: 4px 3px; font-size: 8.5px; }
+  .net-link { min-width: 4px; }
+  .net-break-badge { margin-left: 2px; font-size: 9px; }
+}

@@ -270,7 +270,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">它只认 2.4G，或者卡在「双频合一」</span>
+    <span class="cause-name">它只认 2.4G，或者卡在「双频合一」<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -293,6 +293,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>很多智能家居设备只装了 2.4G 的无线模块。如果路由器把 2.4G 和 5G 合成同一个名字，设备可能选到不支持的 5G。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 5 个</summary>
         <dl class="term-list">
@@ -324,7 +328,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">Wi-Fi 名字或密码里有特殊字符，或者 Wi-Fi 被隐藏了</span>
+    <span class="cause-name">Wi-Fi 名字或密码里有特殊字符，或者 Wi-Fi 被隐藏了<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -346,6 +350,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>一些设备处理不了中文、空格、emoji 等字符，也找不到设置了「隐藏 SSID」的网络。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
@@ -361,7 +369,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">设备没有进入配对模式，或者离路由器太远</span>
+    <span class="cause-name">设备没有进入配对模式，或者离路由器太远<span class="cause-path-tag">断点：你的设备</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -383,6 +391,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>很多设备要先长按配网键，让指示灯快闪，App 才看得到它；隔得太远也会一直连不上。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看设备有没有通电、有没有正常工作。设备本身没在工作，改 Wi‑Fi、DNS 或路由器设置都不会让它突然上线。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
@@ -399,18 +411,28 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node is-break" data-stage="device">
+        你的设备<span class="net-break-badge">③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="access">
+        Wi‑Fi/网线<span class="net-break-badge">①②</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="router">
+        路由器      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">③</b>
+              你的设备 <span class="net-break-short">供电 / 网卡 / 配对</span></li>
+            <li><b class="net-break-pos">①②</b>
+              Wi‑Fi/网线 <span class="net-break-short">信号 / 频段 / 线材 / 接入</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -439,7 +461,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">设备还记着旧 Wi-Fi 的名字和密码</span>
+    <span class="cause-name">设备还记着旧 Wi-Fi 的名字和密码<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -461,6 +483,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>大多数旧设备只会去连它当初记住的 SSID 和密码，不会自己知道你把名字改了。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -480,7 +506,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">新路由器默认打开「双频合一」或用上 WPA3</span>
+    <span class="cause-name">新路由器默认打开「双频合一」或用上 WPA3<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -502,6 +528,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>新路由器会把 2.4G 和 5G 合并成一个名字，有的旧设备只认 WPA2，不认新的 WPA3。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -525,7 +555,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">手机连的是新 Wi-Fi，设备听不到：名字里有中文、空格或特殊符号</span>
+    <span class="cause-name">手机连的是新 Wi-Fi，设备听不到：名字里有中文、空格或特殊符号<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -547,6 +577,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>某些固件对 Wi-Fi 名字和密码的字符有限制；手机无所谓，设备却会拒绝。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
@@ -563,18 +597,26 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node" data-stage="device">
+        你的设备      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="access">
+        Wi‑Fi/网线<span class="net-break-badge">①②③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="router">
+        路由器      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">①②③</b>
+              Wi‑Fi/网线 <span class="net-break-short">信号 / 频段 / 线材 / 接入</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -603,7 +645,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">设备没电了，或线松了、卡死了</span>
+    <span class="cause-name">设备没电了，或线松了、卡死了<span class="cause-path-tag">断点：你的设备</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -627,13 +669,17 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>设备断电、电源线松、网线松、或者长时间运行卡住，都会让它突然离线。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看设备有没有通电、有没有正常工作。设备本身没在工作，改 Wi‑Fi、DNS 或路由器设置都不会让它突然上线。</p>
+      </div>
   </div>
 </details>
 
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">它离路由器太远，信号被墙或金属挡住了</span>
+    <span class="cause-name">它离路由器太远，信号被墙或金属挡住了<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -656,6 +702,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>摄像头一般贴在门口或角落，正好是 Wi-Fi 最弱的地方。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -675,7 +725,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">路由器把这一台设备禁网了：家长控制、MAC 过滤，或把它切到了访客网络</span>
+    <span class="cause-name">路由器把这一台设备禁网了：家长控制、MAC 过滤，或把它切到了访客网络<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -698,6 +748,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>设备可能已经连上了 Wi-Fi，但路由器不让它上网，所以 App 显示离线。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -718,18 +772,30 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node is-break" data-stage="device">
+        你的设备<span class="net-break-badge">①</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="access">
+        Wi‑Fi/网线<span class="net-break-badge">②</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="router">
+        路由器<span class="net-break-badge">③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">①</b>
+              你的设备 <span class="net-break-short">供电 / 网卡 / 配对</span></li>
+            <li><b class="net-break-pos">②</b>
+              Wi‑Fi/网线 <span class="net-break-short">信号 / 频段 / 线材 / 接入</span></li>
+            <li><b class="net-break-pos">③</b>
+              路由器 <span class="net-break-short">地址 / 过滤 / 转发 / 管理</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -758,7 +824,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">宽带或光猫出了问题：欠费、断线、光信号异常</span>
+    <span class="cause-name">宽带或光猫出了问题：欠费、断线、光信号异常<span class="cause-path-tag">断点：光猫 / 宽带</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -782,6 +848,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>Wi-Fi 只是路由器在家里发信号；外面那条宽带路断了，家里照样上不了网。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看光猫和 WAN 口的出口通不通。家里 Wi‑Fi 满格只说明设备连上了路由器，不代表宽带已经接通。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -801,7 +871,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">路由器 WAN 口的网线松了，或插错到了 LAN 口</span>
+    <span class="cause-name">路由器 WAN 口的网线松了，或插错到了 LAN 口<span class="cause-path-tag">断点：光猫 / 宽带</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -823,6 +893,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>路由器的 WAN 口才是接宽带的那一头；插到 LAN 口，它只会把自己当内网，出不去。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看光猫和 WAN 口的出口通不通。家里 Wi‑Fi 满格只说明设备连上了路由器，不代表宽带已经接通。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -842,7 +916,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">路由器卡死或过热：无线还广播，但已经不再转发数据</span>
+    <span class="cause-name">路由器卡死或过热：无线还广播，但已经不再转发数据<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -866,6 +940,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>路由器长期不重启、散热不好时，可能搜到 Wi-Fi 却上不了网；这时光猫其实正常。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
   </div>
 </details>
 
@@ -873,18 +951,28 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node" data-stage="device">
+        你的设备      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="access">
+        Wi‑Fi/网线      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="router">
+        路由器<span class="net-break-badge">③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="wan">
+        光猫/宽带<span class="net-break-badge">①②</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">③</b>
+              路由器 <span class="net-break-short">地址 / 过滤 / 转发 / 管理</span></li>
+            <li><b class="net-break-pos">①②</b>
+              光猫/宽带 <span class="net-break-short">WAN / 宽带 / 运营商</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -909,7 +997,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">路由器开了 AP 隔离，或者设备连到了访客网络</span>
+    <span class="cause-name">路由器开了 AP 隔离，或者设备连到了访客网络<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -931,6 +1019,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>AP 隔离会把同一个 Wi-Fi 下的设备互相隔开；访客网络通常也跟主人网络隔开。这样 App 找不到设备，设备之间也不能互访。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -950,7 +1042,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">路由器的 MAC 过滤或访问控制把设备拦住了</span>
+    <span class="cause-name">路由器的 MAC 过滤或访问控制把设备拦住了<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -971,6 +1063,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>路由器可以按 MAC 地址只允许指定设备接入，这台设备不在名单里就会被拒绝。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
@@ -986,7 +1082,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">能连的设备到上限了，或者 DHCP 地址池没地址了</span>
+    <span class="cause-name">能连的设备到上限了，或者 DHCP 地址池没地址了<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -1009,6 +1105,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>家用路由器能同时带几十台设备；访客多、智能设备多时，可能没有新地址给它。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -1029,18 +1129,26 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node" data-stage="device">
+        你的设备      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="access">
+        Wi‑Fi/网线      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="router">
+        路由器<span class="net-break-badge">①②③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">①②③</b>
+              路由器 <span class="net-break-short">地址 / 过滤 / 转发 / 管理</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -1069,7 +1177,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">DNS 设置错了或者 DNS 服务器没响应</span>
+    <span class="cause-name">DNS 设置错了或者 DNS 服务器没响应<span class="cause-path-tag">断点：互联网 / 目标服务</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -1092,6 +1200,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>DNS 像通讯录，负责把 baidu.com 翻成 IP。连通但解析不了，就常常是能发微信、打不开网页。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>前面几段都通，再查目的地：DNS、云绑定、端口或目标服务。这样不会因为最后一步没回应，就把家里内网设置全改一遍。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
@@ -1107,7 +1219,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">连的是要网页认证的 Wi-Fi，还没完成登录</span>
+    <span class="cause-name">连的是要网页认证的 Wi-Fi，还没完成登录<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -1131,6 +1243,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>校园网、酒店 Wi-Fi 常要先在浏览器里登录，手机当前并没有真正连到外网。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
@@ -1146,7 +1262,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">路由器只连上了局域网，外网根本没通</span>
+    <span class="cause-name">路由器只连上了局域网，外网根本没通<span class="cause-path-tag">断点：光猫 / 宽带</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -1168,6 +1284,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>手机连上了路由器，DHCP 也给了 IP，但路由器还没拿到外网（WAN）或宽带有问题。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看光猫和 WAN 口的出口通不通。家里 Wi‑Fi 满格只说明设备连上了路由器，不代表宽带已经接通。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -1188,18 +1308,30 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node" data-stage="device">
+        你的设备      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="access">
+        Wi‑Fi/网线<span class="net-break-badge">②</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="router">
+        路由器      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="wan">
+        光猫/宽带<span class="net-break-badge">③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="service">
+        互联网<span class="net-break-badge">①</span>      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">②</b>
+              Wi‑Fi/网线 <span class="net-break-short">信号 / 频段 / 线材 / 接入</span></li>
+            <li><b class="net-break-pos">③</b>
+              光猫/宽带 <span class="net-break-short">WAN / 宽带 / 运营商</span></li>
+            <li><b class="net-break-pos">①</b>
+              互联网 <span class="net-break-short">DNS / 云服务 / 目标服务</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -1228,7 +1360,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">这个 Wi-Fi 要先网页认证，设备不会完成这一步</span>
+    <span class="cause-name">这个 Wi-Fi 要先网页认证，设备不会完成这一步<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -1251,6 +1383,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>手机能弹浏览器、输学号；大多数摄像头、插座没有浏览器，只能连 Wi-Fi，不能登录。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
@@ -1266,7 +1402,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">登录以后只有手机被放行，设备被隔离</span>
+    <span class="cause-name">登录以后只有手机被放行，设备被隔离<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -1289,6 +1425,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>校园网常设置了隔离或只允许登记设备上网，手机能通不代表新设备也能通。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -1308,7 +1448,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">信号不稳或连到了 5G 频段，一开始就掉线</span>
+    <span class="cause-name">信号不稳或连到了 5G 频段，一开始就掉线<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -1330,6 +1470,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>校园 WiFi 覆盖强的地方也有很多干扰；而小设备一般只支持 2.4G。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -1350,18 +1494,28 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node" data-stage="device">
+        你的设备      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="access">
+        Wi‑Fi/网线<span class="net-break-badge">①③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="router">
+        路由器<span class="net-break-badge">②</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">①③</b>
+              Wi‑Fi/网线 <span class="net-break-short">信号 / 频段 / 线材 / 接入</span></li>
+            <li><b class="net-break-pos">②</b>
+              路由器 <span class="net-break-short">地址 / 过滤 / 转发 / 管理</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -1390,7 +1544,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">手机挤在 2.4G 的旧频段上，周围又很多 Wi-Fi</span>
+    <span class="cause-name">手机挤在 2.4G 的旧频段上，周围又很多 Wi-Fi<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -1413,6 +1567,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>2.4G 穿墙好，但频道少、邻居多，很容易像很多人挤在一条小路上。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -1436,7 +1594,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">路由器到外网的带宽本来就不够，或有人在下载</span>
+    <span class="cause-name">路由器到外网的带宽本来就不够，或有人在下载<span class="cause-path-tag">断点：光猫 / 宽带</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -1458,6 +1616,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>信号满格只说明手机和路由器之间的路好，不代表运营商给家的宽带够用。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看光猫和 WAN 口的出口通不通。家里 Wi‑Fi 满格只说明设备连上了路由器，不代表宽带已经接通。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
@@ -1473,7 +1635,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">路由器太老或太热，处理不过来</span>
+    <span class="cause-name">路由器太老或太热，处理不过来<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -1497,6 +1659,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>老路由器可能只支持 Wi-Fi 4 / 100M 网口，或者长期过热降速。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
   </div>
 </details>
 
@@ -1504,18 +1670,30 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node" data-stage="device">
+        你的设备      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="access">
+        Wi‑Fi/网线<span class="net-break-badge">①</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="router">
+        路由器<span class="net-break-badge">③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="wan">
+        光猫/宽带<span class="net-break-badge">②</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">①</b>
+              Wi‑Fi/网线 <span class="net-break-short">信号 / 频段 / 线材 / 接入</span></li>
+            <li><b class="net-break-pos">③</b>
+              路由器 <span class="net-break-short">地址 / 过滤 / 转发 / 管理</span></li>
+            <li><b class="net-break-pos">②</b>
+              光猫/宽带 <span class="net-break-short">WAN / 宽带 / 运营商</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -1544,7 +1722,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">信号在及格线附近，或者 Mesh 把它来回「甩」</span>
+    <span class="cause-name">信号在及格线附近，或者 Mesh 把它来回「甩」<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -1567,6 +1745,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>设备离节点太远，信号刚好在边缘；或者家里多处 Wi-Fi 让它在两个信号之间来回切换。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -1586,7 +1768,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">地址租期到了、IP 地址冲突，或 DHCP 不太稳定</span>
+    <span class="cause-name">地址租期到了、IP 地址冲突，或 DHCP 不太稳定<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -1610,6 +1792,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>DHCP 地址有租期，到了会续约；如果同一个地址被两台设备抢了，连接会断一下再恢复。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -1633,7 +1819,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">电源或信号干扰：插排、USB 3.0、邻居 Wi-Fi 都可能是元凶</span>
+    <span class="cause-name">电源或信号干扰：插排、USB 3.0、邻居 Wi-Fi 都可能是元凶<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -1656,6 +1842,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>摄像头电源适配器接触不良会时通时断；USB 3.0 和某些 2.4G 设备挨太近也会干扰无线信号。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
@@ -1672,18 +1862,28 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node" data-stage="device">
+        你的设备      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="access">
+        Wi‑Fi/网线<span class="net-break-badge">①③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="router">
+        路由器<span class="net-break-badge">②</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">①③</b>
+              Wi‑Fi/网线 <span class="net-break-short">信号 / 频段 / 线材 / 接入</span></li>
+            <li><b class="net-break-pos">②</b>
+              路由器 <span class="net-break-short">地址 / 过滤 / 转发 / 管理</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -1712,7 +1912,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">DHCP 没开，或地址池已经分完了</span>
+    <span class="cause-name">DHCP 没开，或地址池已经分完了<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -1736,6 +1936,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>设备本来应该向路由器要地址；DHCP 服务停了或地址池满了，它只能给自己一个 169.254 的临时地址。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -1759,7 +1963,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">设备用了手动 IP，改错了（比如 IP、掩码、网关不配套）</span>
+    <span class="cause-name">设备用了手动 IP，改错了（比如 IP、掩码、网关不配套）<span class="cause-path-tag">断点：你的设备</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -1782,6 +1986,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>本机被设成静态 IP 后，就不再向 DHCP 要地址；填错会把自己放错网段，或者跟别人的地址打架。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看设备有没有通电、有没有正常工作。设备本身没在工作，改 Wi‑Fi、DNS 或路由器设置都不会让它突然上线。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -1805,7 +2013,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">连接本身没建立：Wi-Fi 没对、网线松了或接口坏了</span>
+    <span class="cause-name">连接本身没建立：Wi-Fi 没对、网线松了或接口坏了<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -1829,6 +2037,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>还没真正连到路由器，当然也拿不到 DHCP 地址。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
@@ -1845,18 +2057,30 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node is-break" data-stage="device">
+        你的设备<span class="net-break-badge">②</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="access">
+        Wi‑Fi/网线<span class="net-break-badge">③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="router">
+        路由器<span class="net-break-badge">①</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">②</b>
+              你的设备 <span class="net-break-short">供电 / 网卡 / 配对</span></li>
+            <li><b class="net-break-pos">③</b>
+              Wi‑Fi/网线 <span class="net-break-short">信号 / 频段 / 线材 / 接入</span></li>
+            <li><b class="net-break-pos">①</b>
+              路由器 <span class="net-break-short">地址 / 过滤 / 转发 / 管理</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -1885,7 +2109,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">两台设备被手动设成了同一个静态 IP</span>
+    <span class="cause-name">两台设备被手动设成了同一个静态 IP<span class="cause-path-tag">断点：你的设备</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -1907,6 +2131,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>同一个网络里 IP 就像门牌号，不能两个房间挂一样的号；数据会送错到另一台。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看设备有没有通电、有没有正常工作。设备本身没在工作，改 Wi‑Fi、DNS 或路由器设置都不会让它突然上线。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -1930,7 +2158,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">手动设的地址落进了路由器自动分配的地址池，后来被分给别的设备</span>
+    <span class="cause-name">手动设的地址落进了路由器自动分配的地址池，后来被分给别的设备<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -1952,6 +2180,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>路由器不知道你手动占用了地址，照样会把它分给别人。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -1975,7 +2207,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">设备换了网络/分配了旧地址，或者路由器缓存没刷新</span>
+    <span class="cause-name">设备换了网络/分配了旧地址，或者路由器缓存没刷新<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -1998,6 +2230,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>新接入的设备可能拿到了旧的地址，或者路由器的租约表还没更新。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
@@ -2014,18 +2250,28 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node is-break" data-stage="device">
+        你的设备<span class="net-break-badge">①</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="access">
+        Wi‑Fi/网线      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="router">
+        路由器<span class="net-break-badge">②③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">①</b>
+              你的设备 <span class="net-break-short">供电 / 网卡 / 配对</span></li>
+            <li><b class="net-break-pos">②③</b>
+              路由器 <span class="net-break-short">地址 / 过滤 / 转发 / 管理</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -2054,7 +2300,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">填的配置没有真正生效，或者改到了另一块网卡</span>
+    <span class="cause-name">填的配置没有真正生效，或者改到了另一块网卡<span class="cause-path-tag">断点：你的设备</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -2078,6 +2324,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>在界面里填了值，不等于系统已经应用；没点保存、没有重新启用连接、或者在 VirtualBox 里改的并不是实际那张网卡，都会出现「写的和跑的」不一样。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看设备有没有通电、有没有正常工作。设备本身没在工作，改 Wi‑Fi、DNS 或路由器设置都不会让它突然上线。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -2101,7 +2351,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">IP、子网掩码、网关没有配套</span>
+    <span class="cause-name">IP、子网掩码、网关没有配套<span class="cause-path-tag">断点：你的设备</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -2124,6 +2374,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>掩码决定「哪些地址算本地」。例如 10.10.101.1 配 255.0.0.0 时，10.10.101.254 和它在同一个 /8 网段；如果掩码填成 255.255.255.0，网关就不算本地地址了。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看设备有没有通电、有没有正常工作。设备本身没在工作，改 Wi‑Fi、DNS 或路由器设置都不会让它突然上线。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -2143,7 +2397,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">虚拟机网络模式不对：NAT 根本不是实验要的那个网段</span>
+    <span class="cause-name">虚拟机网络模式不对：NAT 根本不是实验要的那个网段<span class="cause-path-tag">断点：你的设备</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -2166,6 +2420,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>VirtualBox 的 NAT 默认给你 10.0.2.15/24，网关是 10.0.2.2；它里面没有 10.10.101.254 这个网关。实验要求 10.10.101.1，多半是桥接或 Host-Only 的实验网。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看设备有没有通电、有没有正常工作。设备本身没在工作，改 Wi‑Fi、DNS 或路由器设置都不会让它突然上线。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -2190,18 +2448,26 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node is-break" data-stage="device">
+        你的设备<span class="net-break-badge">①②③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="access">
+        Wi‑Fi/网线      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="router">
+        路由器      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">①②③</b>
+              你的设备 <span class="net-break-short">供电 / 网卡 / 配对</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -2230,7 +2496,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">两台设备都在当路由器用，变成了双重 NAT</span>
+    <span class="cause-name">两台设备都在当路由器用，变成了双重 NAT<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -2252,6 +2518,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>光猫拨一次号、路由器又拨一次号，就多了一层地址转换；外网想主动访问家里的设备会更难。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 4 个</summary>
         <dl class="term-list">
@@ -2279,7 +2549,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">两台路由器的 LAN 地址或 DHCP 范围撞在一起</span>
+    <span class="cause-name">两台路由器的 LAN 地址或 DHCP 范围撞在一起<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -2301,6 +2571,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>如果两台都用 192.168.1.1 或都发同一个网段的地址，设备会不知道该听谁的。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -2324,7 +2598,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">网线插错了口：从主路由的 LAN 接到了副路由的 WAN，又或者插错到了 LAN</span>
+    <span class="cause-name">网线插错了口：从主路由的 LAN 接到了副路由的 WAN，又或者插错到了 LAN<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -2346,6 +2620,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>接法不同，副路由的工作方式也不同；插错会让同一网段里多出一次 NAT，或者干脆连不上。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -2370,18 +2648,28 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node" data-stage="device">
+        你的设备      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="access">
+        Wi‑Fi/网线<span class="net-break-badge">③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="router">
+        路由器<span class="net-break-badge">①②</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">③</b>
+              Wi‑Fi/网线 <span class="net-break-short">信号 / 频段 / 线材 / 接入</span></li>
+            <li><b class="net-break-pos">①②</b>
+              路由器 <span class="net-break-short">地址 / 过滤 / 转发 / 管理</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -2406,7 +2694,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">远程访问功能没开，或摄像头没连上厂商的云服务</span>
+    <span class="cause-name">远程访问功能没开，或摄像头没连上厂商的云服务<span class="cause-path-tag">断点：互联网 / 目标服务</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -2429,13 +2717,17 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>很多家用摄像头靠自己的云服务中转；只开本地访问，外网就看不到。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>前面几段都通，再查目的地：DNS、云绑定、端口或目标服务。这样不会因为最后一步没回应，就把家里内网设置全改一遍。</p>
+      </div>
   </div>
 </details>
 
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">双重 NAT 或 CGNAT，外网根本连不进你家</span>
+    <span class="cause-name">双重 NAT 或 CGNAT，外网根本连不进你家<span class="cause-path-tag">断点：光猫 / 宽带</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -2459,6 +2751,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>光猫和路由器各做一次 NAT，或者运营商根本没给你独立公网 IP，端口转发就会失效。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看光猫和 WAN 口的出口通不通。家里 Wi‑Fi 满格只说明设备连上了路由器，不代表宽带已经接通。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 5 个</summary>
         <dl class="term-list">
@@ -2490,7 +2786,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">端口转发还指着旧 IP，或者端口/协议填错</span>
+    <span class="cause-name">端口转发还指着旧 IP，或者端口/协议填错<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -2513,6 +2809,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>摄像头的 IP 被路由器重新分配后，原来的转发规则就送到空地址了；端口、TCP/UDP 填错也连不上。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -2537,18 +2837,30 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node" data-stage="device">
+        你的设备      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="access">
+        Wi‑Fi/网线      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="router">
+        路由器<span class="net-break-badge">③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="wan">
+        光猫/宽带<span class="net-break-badge">②</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="service">
+        互联网<span class="net-break-badge">①</span>      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">③</b>
+              路由器 <span class="net-break-short">地址 / 过滤 / 转发 / 管理</span></li>
+            <li><b class="net-break-pos">②</b>
+              光猫/宽带 <span class="net-break-short">WAN / 宽带 / 运营商</span></li>
+            <li><b class="net-break-pos">①</b>
+              互联网 <span class="net-break-short">DNS / 云服务 / 目标服务</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -2577,7 +2889,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">网线没插紧、水晶头坏，或者网线本身只有几根芯通</span>
+    <span class="cause-name">网线没插紧、水晶头坏，或者网线本身只有几根芯通<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -2600,6 +2912,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>网线有 8 根细线，任何一根接触不好都可能只能降速或干脆不亮灯。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
@@ -2615,7 +2931,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">插错成了路由器的 WAN 口，或者交换机的上联口没接对</span>
+    <span class="cause-name">插错成了路由器的 WAN 口，或者交换机的上联口没接对<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -2637,6 +2953,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>WAN 口是拿来接光猫/宽带的，电脑插上去不会拿到局域网的 DHCP 地址。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -2660,7 +2980,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">电脑的网卡被禁用了、IP 还手动填着错误的旧地址，或驱动异常</span>
+    <span class="cause-name">电脑的网卡被禁用了、IP 还手动填着错误的旧地址，或驱动异常<span class="cause-path-tag">断点：你的设备</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -2683,6 +3003,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>Wi-Fi 和有线是两块不同的网卡，Wi-Fi 能上网不代表有线网卡没被禁用。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看设备有没有通电、有没有正常工作。设备本身没在工作，改 Wi‑Fi、DNS 或路由器设置都不会让它突然上线。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -2703,18 +3027,28 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node is-break" data-stage="device">
+        你的设备<span class="net-break-badge">③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="access">
+        Wi‑Fi/网线<span class="net-break-badge">①②</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="router">
+        路由器      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">③</b>
+              你的设备 <span class="net-break-short">供电 / 网卡 / 配对</span></li>
+            <li><b class="net-break-pos">①②</b>
+              Wi‑Fi/网线 <span class="net-break-short">信号 / 频段 / 线材 / 接入</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -2739,7 +3073,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">子设备电池没电了，或者按键/复位没按对</span>
+    <span class="cause-name">子设备电池没电了，或者按键/复位没按对<span class="cause-path-tag">断点：你的设备</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -2762,6 +3096,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>传感器电池耗尽时看起来没事，其实它已经不再发信号；重新配对前也要进配对模式。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看设备有没有通电、有没有正常工作。设备本身没在工作，改 Wi‑Fi、DNS 或路由器设置都不会让它突然上线。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -2781,7 +3119,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">离网关太远、中间有墙/金属柜，或 2.4G Wi-Fi 太挤</span>
+    <span class="cause-name">离网关太远、中间有墙/金属柜，或 2.4G Wi-Fi 太挤<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -2805,6 +3143,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>Zigbee 也是 2.4G 附近的短距离无线；穿墙差，和 Wi-Fi 挤太多也容易不稳。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -2828,7 +3170,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">Zigbee 信道冲突，或者网关/设备需要重新入网</span>
+    <span class="cause-name">Zigbee 信道冲突，或者网关/设备需要重新入网<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -2852,6 +3194,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>网关和 Wi-Fi 可能恰好撞在同一信道上；网关固件升级、换位置后，子设备也可能还记着旧的路由。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -2872,18 +3218,28 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node is-break" data-stage="device">
+        你的设备<span class="net-break-badge">①</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="access">
+        Wi‑Fi/网线<span class="net-break-badge">②③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="router">
+        路由器      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">①</b>
+              你的设备 <span class="net-break-short">供电 / 网卡 / 配对</span></li>
+            <li><b class="net-break-pos">②③</b>
+              Wi‑Fi/网线 <span class="net-break-short">信号 / 频段 / 线材 / 接入</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -2912,7 +3268,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">路由器用 DHCP 随机分配地址，这设备的 IP 不稳定</span>
+    <span class="cause-name">路由器用 DHCP 随机分配地址，这设备的 IP 不稳定<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -2934,6 +3290,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>DHCP 给地址有租期，租期到了、重启路由器或设备换顺序后，同一个设备可能拿到另一个地址。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 4 个</summary>
         <dl class="term-list">
@@ -2961,7 +3321,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">路由器里同时存在两条冲突的地址或旧记录</span>
+    <span class="cause-name">路由器里同时存在两条冲突的地址或旧记录<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -2983,6 +3343,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>之前手动设过静态 IP，路由器又自动分了一个；设备可能只有一个地址能用。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -3002,7 +3366,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">端口转发规则没改，或者用的是旧端口</span>
+    <span class="cause-name">端口转发规则没改，或者用的是旧端口<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -3024,6 +3388,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>IP 换了、设备内部端口也换了，转发规则还指向旧地址/旧端口当然不行。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
@@ -3040,18 +3408,26 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node" data-stage="device">
+        你的设备      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="access">
+        Wi‑Fi/网线      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="router">
+        路由器<span class="net-break-badge">①②③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">①②③</b>
+              路由器 <span class="net-break-short">地址 / 过滤 / 转发 / 管理</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -3080,7 +3456,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">路由器的管理地址本来不是 192.168.1.1</span>
+    <span class="cause-name">路由器的管理地址本来不是 192.168.1.1<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -3102,6 +3478,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>不同路由器的地址可能是 192.168.0.1、192.168.3.1、192.168.50.1 等；如果上层光猫占着 .1，就更不一样。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -3121,7 +3501,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">手机用的是流量，或者电脑的地址不在同一个网段</span>
+    <span class="cause-name">手机用的是流量，或者电脑的地址不在同一个网段<span class="cause-path-tag">断点：你的设备</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -3143,6 +3523,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>管理页只在家里局域网里能打开；不在同一网段当然找不到它。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看设备有没有通电、有没有正常工作。设备本身没在工作，改 Wi‑Fi、DNS 或路由器设置都不会让它突然上线。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -3162,7 +3546,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">浏览器在用 https，或者路由器在 AP 模式/被上级接管</span>
+    <span class="cause-name">浏览器在用 https，或者路由器在 AP 模式/被上级接管<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -3186,6 +3570,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>大多数路由器管理页是 http，不是 https；AP 模式下管理地址也可能变，或者不该直接访问副路由。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -3206,18 +3594,28 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node is-break" data-stage="device">
+        你的设备<span class="net-break-badge">②</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="access">
+        Wi‑Fi/网线      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="router">
+        路由器<span class="net-break-badge">①③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">②</b>
+              你的设备 <span class="net-break-short">供电 / 网卡 / 配对</span></li>
+            <li><b class="net-break-pos">①③</b>
+              路由器 <span class="net-break-short">地址 / 过滤 / 转发 / 管理</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -3242,7 +3640,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">路由器还没启动完，或者死机了</span>
+    <span class="cause-name">路由器还没启动完，或者死机了<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -3264,6 +3662,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>路由器上电启动要几十秒；长时间运行卡住也会只剩电源灯。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
@@ -3279,7 +3681,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">电源适配器不够力/松了，或者路由器过热</span>
+    <span class="cause-name">电源适配器不够力/松了，或者路由器过热<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -3303,13 +3705,17 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>适配器供电不足时，路由器可能只能亮电源灯，无线部分起不来。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
   </div>
 </details>
 
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">无线功能被关了，或者路由器进入了 AP 模式、上级网线没通</span>
+    <span class="cause-name">无线功能被关了，或者路由器进入了 AP 模式、上级网线没通<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -3333,6 +3739,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>管理设置里可以单独关掉无线；也可能只关掉了某个频段，手机没看到。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -3353,18 +3763,26 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node" data-stage="device">
+        你的设备      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="access">
+        Wi‑Fi/网线      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="router">
+        路由器<span class="net-break-badge">①②③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">①②③</b>
+              路由器 <span class="net-break-short">地址 / 过滤 / 转发 / 管理</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -3389,7 +3807,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">手机记着旧密码/旧配置，或者连到了同名的另一个频段</span>
+    <span class="cause-name">手机记着旧密码/旧配置，或者连到了同名的另一个频段<span class="cause-path-tag">断点：你的设备</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -3412,6 +3830,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>之前连过这个 Wi-Fi 已保存的旧密码会先被拿来试；2.4G 和 5G 可能密码不一样但名字相似。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看设备有没有通电、有没有正常工作。设备本身没在工作，改 Wi‑Fi、DNS 或路由器设置都不会让它突然上线。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -3435,7 +3857,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">路由器用了 WPA3 或混合加密，旧手机不认</span>
+    <span class="cause-name">路由器用了 WPA3 或混合加密，旧手机不认<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -3457,6 +3879,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>老设备可能只支持 WPA2；路由器只开 WPA3 时，你密码对也会被拒绝。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
@@ -3472,7 +3898,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">路由器开了 MAC 白名单/达到设备上限</span>
+    <span class="cause-name">路由器开了 MAC 白名单/达到设备上限<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -3496,6 +3922,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>路由器可以只允许登记过的设备接入，或限制最多连几台；不在名单里就会直接拒绝。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
@@ -3512,18 +3942,30 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node is-break" data-stage="device">
+        你的设备<span class="net-break-badge">①</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="access">
+        Wi‑Fi/网线<span class="net-break-badge">②</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="router">
+        路由器<span class="net-break-badge">③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">①</b>
+              你的设备 <span class="net-break-short">供电 / 网卡 / 配对</span></li>
+            <li><b class="net-break-pos">②</b>
+              Wi‑Fi/网线 <span class="net-break-short">信号 / 频段 / 线材 / 接入</span></li>
+            <li><b class="net-break-pos">③</b>
+              路由器 <span class="net-break-short">地址 / 过滤 / 转发 / 管理</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
@@ -3552,7 +3994,7 @@ window.APP_DATA = {
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">只设了 Wi‑Fi 名密，重置时被清掉的宽带/WAN 还没设好</span>
+    <span class="cause-name">只设了 Wi‑Fi 名密，重置时被清掉的宽带/WAN 还没设好<span class="cause-path-tag">断点：光猫 / 宽带</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -3576,6 +4018,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>重置路由器会清掉上网方式（自动获取或 PPPoE 宽带账号）和 Wi‑Fi 设置。只填 Wi‑Fi 名密，Wi‑Fi 看起来正常，但路由器自己可能还没上网，网关自然也不通。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看光猫和 WAN 口的出口通不通。家里 Wi‑Fi 满格只说明设备连上了路由器，不代表宽带已经接通。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -3599,7 +4045,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">网线插错口：网关接到了路由器的 WAN 口，或线没插紧</span>
+    <span class="cause-name">网线插错口：网关接到了路由器的 WAN 口，或线没插紧<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -3621,6 +4067,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>路由器的 WAN 口是接光猫/宽带入口的，不是给家里设备上网的 LAN 口。智能网关通常应接路由器 LAN 口。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -3640,7 +4090,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">智能网关只是插上了网线，还没在 App 里重新绑定</span>
+    <span class="cause-name">智能网关只是插上了网线，还没在 App 里重新绑定<span class="cause-path-tag">断点：互联网 / 目标服务</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -3663,6 +4113,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>多数智能网关要先用 App 添加/配网，或重置后重新绑定；只把网线插上，不等于它已经加入你新的家。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>前面几段都通，再查目的地：DNS、云绑定、端口或目标服务。这样不会因为最后一步没回应，就把家里内网设置全改一遍。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -3686,7 +4140,7 @@ window.APP_DATA = {
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 4</span>
-    <span class="cause-name">路由器没有给网关发 IP：DHCP 被关、地址池满，或 LAN 口未启用</span>
+    <span class="cause-name">路由器没有给网关发 IP：DHCP 被关、地址池满，或 LAN 口未启用<span class="cause-path-tag">断点：路由器</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -3709,6 +4163,10 @@ window.APP_DATA = {
       <h4>为什么会这样</h4>
       <p>网关要拿到一个 IP、网关地址和 DNS 才能上网。重置后 DHCP 设置可能被改了。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看路由器有没有给设备地址、有没有把数据放出去。Wi‑Fi 信号满格也可能卡在这里，所以不能只看信号格数。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -3733,18 +4191,32 @@ window.APP_DATA = {
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node" data-stage="device">
+        你的设备      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="access">
+        Wi‑Fi/网线<span class="net-break-badge">②</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="router">
+        路由器<span class="net-break-badge">④</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="wan">
+        光猫/宽带<span class="net-break-badge">①</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="service">
+        互联网<span class="net-break-badge">③</span>      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">②</b>
+              Wi‑Fi/网线 <span class="net-break-short">信号 / 频段 / 线材 / 接入</span></li>
+            <li><b class="net-break-pos">④</b>
+              路由器 <span class="net-break-short">地址 / 过滤 / 转发 / 管理</span></li>
+            <li><b class="net-break-pos">①</b>
+              光猫/宽带 <span class="net-break-short">WAN / 宽带 / 运营商</span></li>
+            <li><b class="net-break-pos">③</b>
+              互联网 <span class="net-break-short">DNS / 云服务 / 目标服务</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>

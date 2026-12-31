@@ -52,7 +52,7 @@
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">填的配置没有真正生效，或者改到了另一块网卡</span>
+    <span class="cause-name">填的配置没有真正生效，或者改到了另一块网卡<span class="cause-path-tag">断点：你的设备</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -76,6 +76,10 @@
       <h4>为什么会这样</h4>
       <p>在界面里填了值，不等于系统已经应用；没点保存、没有重新启用连接、或者在 VirtualBox 里改的并不是实际那张网卡，都会出现「写的和跑的」不一样。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看设备有没有通电、有没有正常工作。设备本身没在工作，改 Wi‑Fi、DNS 或路由器设置都不会让它突然上线。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -99,7 +103,7 @@
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">IP、子网掩码、网关没有配套</span>
+    <span class="cause-name">IP、子网掩码、网关没有配套<span class="cause-path-tag">断点：你的设备</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -122,6 +126,10 @@
       <h4>为什么会这样</h4>
       <p>掩码决定「哪些地址算本地」。例如 10.10.101.1 配 255.0.0.0 时，10.10.101.254 和它在同一个 /8 网段；如果掩码填成 255.255.255.0，网关就不算本地地址了。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看设备有没有通电、有没有正常工作。设备本身没在工作，改 Wi‑Fi、DNS 或路由器设置都不会让它突然上线。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -141,7 +149,7 @@
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">虚拟机网络模式不对：NAT 根本不是实验要的那个网段</span>
+    <span class="cause-name">虚拟机网络模式不对：NAT 根本不是实验要的那个网段<span class="cause-path-tag">断点：你的设备</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -164,6 +172,10 @@
       <h4>为什么会这样</h4>
       <p>VirtualBox 的 NAT 默认给你 10.0.2.15/24，网关是 10.0.2.2；它里面没有 10.10.101.254 这个网关。实验要求 10.10.101.1，多半是桥接或 Host-Only 的实验网。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先看设备有没有通电、有没有正常工作。设备本身没在工作，改 Wi‑Fi、DNS 或路由器设置都不会让它突然上线。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -188,18 +200,26 @@
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node is-break" data-stage="device">
+        你的设备<span class="net-break-badge">①②③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="access">
+        Wi‑Fi/网线      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="router">
+        路由器      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">①②③</b>
+              你的设备 <span class="net-break-short">供电 / 网卡 / 配对</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>

@@ -43,18 +43,19 @@
 
   <p class="triage-summary">能连上 Wi‑Fi 代表到路由器这一段通了，接着看 IP、网关、DNS 和代理。</p>
   <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node" data-stage="device">
+        你的设备      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="access">
+        Wi‑Fi/网线      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="router">
+        路由器      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
 </figure>
 
   <section class="triage-result">

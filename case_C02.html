@@ -52,7 +52,7 @@
       <details class="cause" open>
   <summary class="cause-summary">
     <span class="cause-number">可能 1</span>
-    <span class="cause-name">设备还记着旧 Wi-Fi 的名字和密码</span>
+    <span class="cause-name">设备还记着旧 Wi-Fi 的名字和密码<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -74,6 +74,10 @@
       <h4>为什么会这样</h4>
       <p>大多数旧设备只会去连它当初记住的 SSID 和密码，不会自己知道你把名字改了。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 2 个</summary>
         <dl class="term-list">
@@ -93,7 +97,7 @@
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 2</span>
-    <span class="cause-name">新路由器默认打开「双频合一」或用上 WPA3</span>
+    <span class="cause-name">新路由器默认打开「双频合一」或用上 WPA3<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -115,6 +119,10 @@
       <h4>为什么会这样</h4>
       <p>新路由器会把 2.4G 和 5G 合并成一个名字，有的旧设备只认 WPA2，不认新的 WPA3。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 3 个</summary>
         <dl class="term-list">
@@ -138,7 +146,7 @@
       <details class="cause" >
   <summary class="cause-summary">
     <span class="cause-number">可能 3</span>
-    <span class="cause-name">手机连的是新 Wi-Fi，设备听不到：名字里有中文、空格或特殊符号</span>
+    <span class="cause-name">手机连的是新 Wi-Fi，设备听不到：名字里有中文、空格或特殊符号<span class="cause-path-tag">断点：Wi‑Fi / 网线</span></span>
     <span class="cause-open" aria-hidden="true"></span>
   </summary>
   <div class="cause-body">
@@ -160,6 +168,10 @@
       <h4>为什么会这样</h4>
       <p>某些固件对 Wi-Fi 名字和密码的字符有限制；手机无所谓，设备却会拒绝。</p>
     </div>
+      <div class="path-reason">
+        <h4>为什么先处理这一段</h4>
+        <p>先让设备和路由器之间的这一段通起来。这一段不稳或没连上时，换 DNS、改 WAN 都不会让数据走到路由器。</p>
+      </div>
       <details class="term-box">
         <summary>术语解释 · 1 个</summary>
         <dl class="term-list">
@@ -176,18 +188,26 @@
   <details class="path-box">
     <summary>看网络路径示意</summary>
     <figure class="net-path-wrap">
-  <div class="net-path" aria-hidden="true">
-    <span class="net-node">你的设备</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">Wi‑Fi / 网线</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">路由器</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">光猫 / 宽带</span>
-    <span class="net-link"><i class="net-packet"></i></span>
-    <span class="net-node">互联网</span>
+  <div class="net-path" role="img" aria-label="网络路径：你的设备 → Wi‑Fi / 网线 → 路由器 → 光猫 / 宽带 → 互联网 / 目标服务">
+      <span class="net-node" data-stage="device">
+        你的设备      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node is-break" data-stage="access">
+        Wi‑Fi/网线<span class="net-break-badge">①②③</span>      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="router">
+        路由器      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="wan">
+        光猫/宽带      </span>
+<span class="net-link"><i class="net-packet"></i></span>      <span class="net-node" data-stage="service">
+        互联网      </span>
   </div>
-  <figcaption>网络路径示意：先找断在哪一段，再决定改什么。</figcaption>
+    <div class="net-break-legend">
+      <p class="net-break-legend-title">这张卡的可能断点（对应上面的可能原因）</p>
+      <ul class="net-break-list">
+            <li><b class="net-break-pos">①②③</b>
+              Wi‑Fi/网线 <span class="net-break-short">信号 / 频段 / 线材 / 接入</span></li>
+      </ul>
+    </div>
+    <figcaption>网络路径示意：先确认断点，再按对应编号的原因处理。不要把所有设置一次改完。</figcaption>
 </figure>
 
   </details>
