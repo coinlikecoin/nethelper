@@ -47,6 +47,51 @@
     );
   }
 
+  function appendLocalFeedback(query, caseId) {
+    if (!window.NHLocalState) return;
+    appendHtml(
+      '<section class="feedback local-feedback result-after-query" aria-labelledby="local-feedback-title">' +
+      '<h2 id="local-feedback-title">试过以后，怎么样？</h2>' +
+      '<p>点一下就好，只记在本机，不会上传。</p>' +
+      '<div class="local-feedback-actions" role="group" aria-label="本机反馈">' +
+      '<button type="button" class="feedback-yes" data-outcome="solved" aria-pressed="false">解决了</button>' +
+      '<button type="button" class="feedback-no" data-outcome="not_solved" aria-pressed="false">还不是这个</button>' +
+      '</div>' +
+      '<p class="local-feedback-note" role="status" aria-live="polite"></p>' +
+      '</section>'
+    );
+    var section = root.querySelector(".local-feedback");
+    if (!section) return;
+    var note = section.querySelector(".local-feedback-note");
+    var buttons = section.querySelectorAll("button[data-outcome]");
+
+    function mark(outcome) {
+      for (var i = 0; i < buttons.length; i++) {
+        var chosen = buttons[i].getAttribute("data-outcome") === outcome;
+        buttons[i].setAttribute("aria-pressed", chosen ? "true" : "false");
+        buttons[i].disabled = true;
+      }
+      note.textContent = "已记在本机：" + (outcome === "solved" ? "解决了" : "还不是这个") + "。";
+    }
+
+    var existing = window.NHLocalState.feedbackFor(query, caseId);
+    if (existing) mark(existing);
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener("click", function (event) {
+        var outcome = event.currentTarget.getAttribute("data-outcome");
+        var saved = window.NHLocalState.addFeedback(query, caseId, outcome);
+        mark(outcome);
+        if (!saved) {
+          note.textContent = "本机暂时不能保存反馈；不影响搜索结果。";
+        }
+        if (outcome === "not_solved") {
+          var other = root.querySelector(".other-cases");
+          if (other) other.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+  }
+
   async function getSemanticPipeline() {
     if (!semanticPipeline) {
       window.__semanticError = null;
@@ -221,6 +266,8 @@
       appendHtml('<section class="other-cases result-after-query"><h2>如果上面都不对，再看这些</h2>' +
         '<div class="other-list">' + others + '</div></section>');
     }
+    if (window.NHLocalState) window.NHLocalState.addRecent(query, hits[0].id);
+    appendLocalFeedback(query, hits[0].id);
     appendResultForm();
   }
 

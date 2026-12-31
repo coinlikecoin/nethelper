@@ -11,6 +11,7 @@
 - 用户说一句「摄像头一直显示设备离线」，或点选 3 个问题，就能得到一张排查卡；第一步默认展开。
 - 中文语义检索用本地 `bge-small-zh-v1.5`（512 维、int8）；AI 只负责把候选排前面，步骤、原因、术语来自人工案例。
 - 没找到、离题、低置信度会直说；不接在线大模型 API，不自动改路由器。
+- 离线结果页可以点「解决了 / 还不是这个」，首页会显示「最近查过」；都只记在本机 localStorage，不上传、不用登录。
 
 ## 手机怎么用
 
@@ -47,4 +48,4 @@
 
 ## 这个仓库
 
-GitHub Pages 静态源文件（PWA），内容与项目里的 `android/assets/` 一致；Service Worker 缓存名 `nethelper-pwa-v3`。
+GitHub Pages 静态源文件（PWA），内容与项目里的 `android/assets/` 一致；Service Worker 缓存名 `nethelper-pwa-v6`。

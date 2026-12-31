@@ -12,6 +12,7 @@
 <meta name="theme-color" content="#F6F4EF">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="pwa.js" defer></script>
+<script src="local_state.js" defer></script>
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -75,6 +76,15 @@
       <strong>用 3 个问题点选排查 <span aria-hidden="true">→</span></strong>
     </a>
   </div>
+</section>
+
+<section class="home-recent" id="home-recent" aria-label="最近查过" hidden>
+  <div class="home-recent-head">
+    <p class="home-recent-title">最近查过</p>
+    <button class="home-recent-clear" id="home-recent-clear" type="button">清除本机记录</button>
+  </div>
+  <div class="home-recent-list" id="home-recent-list"></div>
+  <p class="home-recent-note" id="home-recent-note"></p>
 </section>
 
 <nav class="home-links" aria-label="更多入口">
